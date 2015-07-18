@@ -1,3 +1,9 @@
+# Configuration example
+This page contains a fully working example that demonstrates various aspects in the configuration of EXWM.
+
+### Configuration of Emacs init file
+`~/.emacs`:
+
 ```elisp
 ;; Disable menu-bar, tool-bar and scroll-bar to increase the usable space
 (menu-bar-mode -1)
@@ -104,4 +110,28 @@
 
 ;; Do not forget to enable EXWM. It will start by itself when things are ready.
 (exwm-enable)
+```
+
+## Configuration of X init script
+`~/.xinitrc`:
+
+```shell
+# Set themes, etc
+gnome-settings-daemon &
+
+# Set fallback cursor
+xsetroot -cursor_name left_ptr
+
+# Set keyboard repeat rate
+xset r rate 200 60
+
+# Finally launch emacs
+exec dbus-launch --exit-with-session emacs
+```
+
+## Other configurations
+Append the following line to your `~/.profile` to start EXWM when you login on `tty5`:
+
+```shell
+[ -z "$DISPLAY" -a "$(tty)" = '/dev/tty5' ] && exec xinit -- vt05
 ```
