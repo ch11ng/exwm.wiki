@@ -1,4 +1,5 @@
-* [[Home|Home]]
+* [[Home]]
+* [[Usage]]
 * Configuration
     + [[Instructions|Configuration instructions]]
     + [[Example|Configuration example]]
