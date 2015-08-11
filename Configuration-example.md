@@ -21,6 +21,7 @@ This page contains a fully working example that demonstrates various aspects in 
 ;; alter to default behavior of 'C-x b', or you will take great pains to switch
 ;; to or back from a floating frame (remember 'C-x 5 o' if you refuse this
 ;; proposal however)
+;; You may also want to call `exwm-enable-ido-workaround' later (see below)
 (ido-mode 1)
 
 ;; Emacs server is not required to run EXWM but it has some interesting uses
@@ -36,6 +37,9 @@ This page contains a fully working example that demonstrates various aspects in 
 
 ;; Load EXWM
 (require 'exwm)
+
+;; Enable workarounds for `ido-mode'
+(exwm-enable-ido-workaround)
 
 ;; All buffers created in EXWM mode are named "*EXWM*". You may want to change
 ;; it in `exwm-update-class-hook' and `exwm-update-title-hook', which are run
