@@ -45,8 +45,7 @@ This page contains a fully working example that demonstrates various aspects in 
 ;; it in `exwm-update-class-hook' and `exwm-update-title-hook', which are run
 ;; when a new window class name or title is available. Here's some advice on
 ;; this subject:
-;; + Always set the second argument of `rename-buffer' to `t' to avoid naming
-;;   conflict.
+;; + Always use `exwm-workspace-rename-buffer` to avoid naming conflict.
 ;; + Only renaming buffer in one hook and avoid it in the other. There's no
 ;;   guarantee on the order in which they are run.
 ;; + For applications with multiple windows (e.g. GIMP), the class names of all
@@ -60,12 +59,12 @@ This page contains a fully working example that demonstrates various aspects in 
           (lambda ()
             (unless (or (string-prefix-p "sun-awt-X11-" exwm-instance-name)
                         (string= "gimp" exwm-instance-name))
-              (rename-buffer exwm-class-name t))))
+              (exwm-workspace-rename-buffer exwm-class-name t))))
 (add-hook 'exwm-update-title-hook
           (lambda ()
             (when (or (string-prefix-p "sun-awt-X11-" exwm-instance-name)
                       (string= "gimp" exwm-instance-name))
-              (rename-buffer exwm-title t))))
+              (exwm-workspace-rename-buffer exwm-title t))))
 
 ;; `exwm-input-set-key' allows you to set a global key binding (available in
 ;; any case). Following are a few examples.
