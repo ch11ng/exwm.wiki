@@ -62,7 +62,8 @@ This page contains a fully working example that demonstrates various aspects in 
               (exwm-workspace-rename-buffer exwm-class-name t))))
 (add-hook 'exwm-update-title-hook
           (lambda ()
-            (when (or (string-prefix-p "sun-awt-X11-" exwm-instance-name)
+            (when (or (not exwm-instance-name)
+                      (string-prefix-p "sun-awt-X11-" exwm-instance-name)
                       (string= "gimp" exwm-instance-name))
               (exwm-workspace-rename-buffer exwm-title t))))
 
