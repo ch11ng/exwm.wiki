@@ -32,8 +32,6 @@ This page contains a fully working example that demonstrates various aspects in 
 
 ;; Add paths
 (add-to-list 'load-path "/path/to/xelb/")
-(add-to-list 'load-path "/path/to/xelb/lib/")
-(add-to-list 'load-path "/path/to/xelb/util/")
 (add-to-list 'load-path "/path/to/exwm/")
 
 ;; Load EXWM
