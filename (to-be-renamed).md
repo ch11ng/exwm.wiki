@@ -1,4 +1,4 @@
-# Configuration example
+# Configuration Example
 This page contains a fully working example that demonstrates various aspects in the configuration of EXWM.
 
 ### Configuration of Emacs init file
