@@ -110,7 +110,7 @@ Key bindings in the following table are recommended but *not* bound by default.
 
 | Key            | Command                     | Remark |
 |----------------|-----------------------------|--------|
-| <kbd>s-r</kbd> | `exwm-reset`                | Switch to `line-mode`; exit fullscreen mode; refresh layout |
+| <kbd>s-r</kbd> | `exwm-reset`                | Switch to `line-mode`;<br />exit fullscreen mode;<br />refresh layout |
 | <kbd>s-w</kbd> | `exwm-workspace-switch`     | Interactively switch workspace |
 | <kbd>s-N</kbd> | `(exwm-workspace-switch N)` | Switch to workspace N (N is a digit) |
 
@@ -136,7 +136,7 @@ Below is a list of mode-specific keys currently found in EXWM:
 |<kbd>C-c k</kbd>| `exwm-input-release-keyboard`   | Switch to `char-mode` |
 |<kbd>C-c f</kbd>| `exwm-layout-set-fullscreen`    | Enter fullscreen mode |
 |<kbd>C-c m</kbd>| `exwm-floating-toggle-floating` | Toggle between tiling and floating mode |
-|<kbd>C-c q</kbd>| `exwm-input-send-next-key`      | Send a single key to the X window; can be prefixed with <kbd>C-u</kbd> to send multiple keys |
+|<kbd>C-c q</kbd>| `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> to send multiple keys |
 |<kbd>C-c v</kbd>| `exwm-workspace-move-window`    | Move X window to another workspace |
 
 ### Simulation keys
