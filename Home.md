@@ -281,3 +281,59 @@ xinit -- vt01
 ```
 
 where `vt01` indicates you are starting X from `tty1`.
+
+## Appendices
+<!-- ...................................................................... -->
+### Public interfaces
+This section contains lists of public interfaces that you might find useful
+when customizing EXWM.
+Please refer to their documentations for more details.
+
+#### List of commands/functions
+* `exwm-disable-ido-workaround`
+* `exwm-enable`
+* `exwm-enable-ido-workaround`
+* `exwm-floating-toggle-floating`
+* `exwm-init`
+* `exwm-input-grab-keyboard`
+* `exwm-input-release-keyboard`
+* `exwm-input-send-next-key`
+* `exwm-input-send-simulation-key`
+* `exwm-input-set-key`
+* `exwm-input-set-simulation-keys`
+* `exwm-layout-set-fullscreen`
+* `exwm-layout-unset-fullscreen`
+* `exwm-randr-enable`
+* `exwm-reset`
+* `exwm-workspace-move-window`
+* `exwm-workspace-rename-buffer`
+* `exwm-workspace-switch`
+
+#### List of hooks
+* `exwm-floating-exit-hook`
+* `exwm-floating-setup-hook`
+* `exwm-init-hook`
+* `exwm-manage-finish-hook`
+* `exwm-update-class-hook`
+* `exwm-update-title-hook`
+
+#### List of global variables
+* `exwm-debug-on` (should be set before loading EXWM)
+* `exwm-floating-border-color`
+* `exwm-floating-border-width`
+* `exwm-input-move-event`
+* `exwm-input-resize-event`
+* `exwm-manage-ping-timeout`
+* `exwm-mode-map`
+* `exwm-input-prefix-keys`
+* `exwm-randr-workspace-output-plist`
+* `exwm-workspace-current-index`
+* `exwm-workspace-number`
+
+#### List of buffer-local variables
+* `exwm-class-name`
+* `exwm-instance-name`
+* `exwm-state`
+* `exwm-title`
+* `exwm-transient-for`
+* `exwm-window-type`
