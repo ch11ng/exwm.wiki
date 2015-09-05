@@ -291,7 +291,7 @@ where `vt01` indicates you are starting X from `tty1`.
 1. Make sure you are using the most updated code (including XELB).
 2. Check the GitHub issues page to see whether this has been reported/fixed.
 3. If not, try to reproduce it with the following code in your `.emacs`
-   (add them before loading XELB/EXWM; comment out the second line if this bug
+   (add it before loading XELB/EXWM; comment out the second line if this bug
    makes Emacs frozen, and then use <kbd>C-g</kbd> to quit):
 
    ```elisp
@@ -317,7 +317,7 @@ Please install a secondary one if you really want to try it.
 
 #### Efficiency? Concurrency?
 
-XELB/EXWM is efficient enough to handle most X11 transactions.
+XELB/EXWM are efficient enough to handle most X11 transactions.
 They also run concurrently.
 
 #### Will there be a Wayland port?
