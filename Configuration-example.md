@@ -123,6 +123,9 @@ This page contains a fully working example that demonstrates various aspects in 
 `~/.xinitrc`:
 
 ```shell
+# You may need to comment out the next line to disable access control
+#xhost +
+
 # Set themes, etc
 gnome-settings-daemon &
 
