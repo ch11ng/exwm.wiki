@@ -1,3 +1,3 @@
-* [[User Guide]]
+* [[User Guide|Home]]
 * [[Configuration example]]
 * [[Screenshots]]
