@@ -20,7 +20,7 @@ But if there have to be some, here they are (should be easily satisfied):
 ## Bootstrap
 <!-- ...................................................................... -->
 For those impatient: you might start trying EXWM by copying the
-[example configuration](https://github.com/ch11ng/exwm/wiki/Configuration-example).
+[example configuration](https://github.com/ch11ng/exwm/wiki/Configuration-Example).
 You should revisit this document later to tweak EXWM if you decide to use it.
 
 P.S. New users often wonder how to properly launch an application in EXWM.
