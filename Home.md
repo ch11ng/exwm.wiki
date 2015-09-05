@@ -284,7 +284,55 @@ where `vt01` indicates you are starting X from `tty1`.
 
 ## Appendices
 <!-- ...................................................................... -->
+### FAQ
+<!-- ...................................................................... -->
+#### How to report a bug?
+
+1. Make sure you are using the most updated code (including XELB).
+2. Check the GitHub issues page to see whether this has been reported/fixed.
+3. If not, try to reproduce it with the following code in your `.emacs`
+   (add them before loading XELB/EXWM; comment out the second line if this bug
+   makes Emacs frozen, and then use <kbd>C-g</kbd> to quit):
+
+   ```elisp
+   (setq debug-on-error t)
+   ;; (setq debug-on-quit t)
+   (setq edebug-all-forms t)
+   (setq exwm-debug-on t)
+   ```
+
+4. Open an issue with a descriptive title, the *bug* label selected, and the
+   following contents:
+   * A detailed description of the problem, perhaps with contents from
+   `*Backtrace*` and `*Messages*` buffers
+   * Minimal steps to reproduce it
+   * The cause of the problem if you have find it out
+   * Emacs version, architecture, UI toolkit; system / X server info
+
+#### Is EXWM stable enough to be used in my daily work?
+
+No, but I think it will be someday.
+In fact I personally use it as my primary X window manager.
+Please install a secondary one if you really want to try it.
+
+#### Efficiency? Concurrency?
+
+XELB/EXWM is efficient enough to handle most X11 transactions.
+They also run concurrently.
+
+#### Will there be a Wayland port?
+
+Perhaps, but Emacs itself should have a Wayland port first.
+
+As with X11, Wayland is also a network protocol and can be implemented as
+Elisp libraries just like XELB.
+Indeed, I (@ch11ng) once made some (unpublished) POC code, but there is very
+little I can do with it.
+I turns out it's not possible to implement a Wayland compositor (server) with
+pure Elisp; we have to find a workaround.
+
 ### Public interfaces
+<!-- ...................................................................... -->
 This section contains lists of public interfaces that you might find useful
 when customizing EXWM.
 Please refer to their documentations for more details.
