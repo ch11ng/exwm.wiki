@@ -1,1 +1,0 @@
-Some older X programs don't deal well with being frequently resized. One possible cause for frequent resizes is minibuffer/echo area size changes that make us resize the X windows to fit in their temporarily reduced Emacs windows. To avoid that effect, you can customize `resize-mini-windows` to nil.
