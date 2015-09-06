@@ -1,3 +1,0 @@
-Some applications, `xterm` in particular, ignore synthetic key events which are used by EXWM to forward simulated key presses.  For `xterm`, the X resource that can be set to change this is `allowSendEvents` (run it as `xterm -xrm '*allowSendEvents: true'`); however, this option has some side effects.
-
-For a more general solution that works by preloading a special library, see http://www.semicomplete.com/blog/tags/xsendevent.
