@@ -164,6 +164,9 @@ Likewise, one may use e.g. <kbd>C-c q C-v</kbd> to send
 
 **Note**: Simulation keys are currently sent using `SendEvent` X request,
 so it will not work for a minority of applications.
+Some of them can be configured to accept synthetic events however.
+For example, you can enable the `allowSendEvents` X resource of `xterm` to
+achieve this.
 
 ### Button-related key bindings
 <!-- ...................................................................... -->
