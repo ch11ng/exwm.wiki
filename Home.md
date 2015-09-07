@@ -362,6 +362,8 @@ Please refer to their documentations for more details.
 * `exwm-disable-ido-workaround`
 * `exwm-enable`
 * `exwm-enable-ido-workaround`
+* `exwm-floating-hide-mode-line`
+* `exwm-floating-show-mode-line`
 * `exwm-floating-toggle-floating`
 * `exwm-init`
 * `exwm-input-grab-keyboard`
