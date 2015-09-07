@@ -17,6 +17,15 @@ But if there have to be some, here they are (should be easily satisfied):
 * X11 server (a recent version please).
 * (Optional) `ido-mode`.
 
+## Installation
+You should first checkout the code of [XELB](https://github.com/ch11ng/xelb)
+and EXWM, then add their source directories to `load-path` like:
+
+```
+(add-to-list 'load-path "/path/to/xelb/")
+(add-to-list 'load-path "/path/to/exwm/")
+```
+
 ## Bootstrap
 <!-- ...................................................................... -->
 For those impatient: you might start trying EXWM by copying the
@@ -26,7 +35,7 @@ You should revisit this document later to tweak EXWM if you decide to use it.
 P.S. New users often wonder how to properly launch an application in EXWM.
 The answer is it doesn't matter because EXWM is a serious X window manager and
 knows how to do it correctly.
-*Do not* launch it with <kbd>M-!</kbd> (`shell-command`) though
+*Do not* launch applications with <kbd>M-!</kbd> (`shell-command`) though
 as it will block Emacs and therefore freeze EXWM.
 The example configuration provides <kbd>s-&</kbd> to do this conveniently.
 
@@ -45,9 +54,9 @@ created by an application.
 An application may create multiple such X windows;
 EXWM just manages them respectively.
 That is, what EXWM sees are merely top-level X windows;
-it does not care about which application created them.
+it does not care about which application creates them.
 
-`exwm-mode` is a major mode provided by EXWM to manage an X window.
+`exwm-mode` is a major mode provided by EXWM to manage X windows.
 A buffer created in `exwm-mode` records all information about the corresponding
 X window.
 `exwm-mode` also provides useful features to interact with that X window.
@@ -56,11 +65,11 @@ otherwise, they are *global*.
 
 An `exwm-mode` buffer has two *input modes*: `line-mode` and `char-mode`
 (these phrases are borrowed from `ansi-mdoe`).
-They define how key events are processed.
+They define how key events should be processed.
 In `line-mode`, EXWM intercepts all key events and makes nearly all Emacs key
 bindings available to you except those you explicitly assigned to EXWM.
 Whereas in `char-mode`, EXWM does no interception but only responds to those
-globally grabbed key bindings.
+globally grabbed key sequences.
 `exwm-mode` buffers are created in `line-mode` by default.
 We will discuss how to switch input mode later.
 
@@ -77,9 +86,9 @@ EXWM is a keyboard-driven X window manager, thus it's of great importance to
 understand *key event* representations and learn how to specify/modify
 *key bindings*.
 Fortunately, EXWM uses the same syntax as Emacs itself to denote key events, so
-you should feel it quite comfortable here.
+you should feel it quite comfortable to configure it.
 Besides, it's rather simple to find the representation of a key event by
-evaluating `(read-key)` or `(read-event)` if you are not sure.
+evaluating `(read-key)` or `(read-event)` when you are not sure.
 
 As with Emacs, EXWM uses a *key sequence* (or *key* for short)
 rather than a single key event to make a key binding.
@@ -100,19 +109,20 @@ The <kbd>s-</kbd> modifier key will be frequently used in this document.
 ### Global key bindings
 <!-- ...................................................................... -->
 Global key bindings are available in both `line-mode` and `char-mode`.
-They even work in normal buffers.
-So take this into account when you make a global key binding.
+They even work in normal buffers; take this into account when you make a global
+key binding.
 
 There is no global key bindings predefined in EXWM by default,
 but you can easily make one with `exwm-input-set-key` which works precisely
 like `global-set-key`.
-Key bindings in the following table are recommended but *not* bound by default.
+Key bindings in the following table are recommended but again, *not* bound by
+default.
 
 | Key            | Command                     | Remark |
 |----------------|-----------------------------|--------|
 | <kbd>s-r</kbd> | `exwm-reset`                | Switch to `line-mode`;<br />exit fullscreen mode;<br />refresh layout |
 | <kbd>s-w</kbd> | `exwm-workspace-switch`     | Interactively switch workspace |
-| <kbd>s-N</kbd> | `(exwm-workspace-switch N)` | Switch to workspace N (N is a digit) |
+| <kbd>s-N</kbd> | `(exwm-workspace-switch N)` | Switch to workspace `N` (`N` is a digit) |
 
 ### Local key bindings
 <!-- ...................................................................... -->
@@ -136,7 +146,7 @@ Below is a list of mode-specific keys currently found in EXWM:
 |<kbd>C-c k</kbd>| `exwm-input-release-keyboard`   | Switch to `char-mode` |
 |<kbd>C-c f</kbd>| `exwm-layout-set-fullscreen`    | Enter fullscreen mode |
 |<kbd>C-c m</kbd>| `exwm-floating-toggle-floating` | Toggle between tiling and floating mode |
-|<kbd>C-c q</kbd>| `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> to send multiple keys |
+|<kbd>C-c q</kbd>| `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> |
 |<kbd>C-c v</kbd>| `exwm-workspace-move-window`    | Move X window to another workspace |
 
 ### Simulation keys
@@ -159,11 +169,12 @@ One may use `exwm-input-set-simulation-keys` to easily define them, e.g.
 ```
 
 This example enables Emacs-like line-editing keys for normal applications.
-Likewise, one may use e.g. <kbd>C-c q C-v</kbd> to send
-<kbd>Ctrl</kbd> <kbd>v</kbd> instead.
+Likewise, one should use e.g. <kbd>C-c q C-v</kbd> to send
+<kbd>Ctrl</kbd> <kbd>v</kbd> since it's mapped to
+<kbd>next</kbd> (<kbd>PgDn</kbd>).
 
-**Note**: Simulation keys are currently sent using `SendEvent` X request,
-so it will not work for a minority of applications.
+**Note**: Simulation keys are currently sent using `SendEvent` X requests,
+so they will not work for a minority of applications.
 Some of them can be configured to accept synthetic events however.
 For example, you can enable the `allowSendEvents` X resource of `xterm` to
 achieve this.
@@ -197,7 +208,7 @@ The floating mode is a bit different.
 An extra Emacs frame is created to hold the X window.
 By default, a floating X window can be moved (or resized) by holding
 <kbd>s-\<down-mouse-1\></kbd> (or <kbd>s-\<down-mouse-3\></kbd>)
-and then dragging the mouse.
+when dragging the mouse.
 
 We regard fullscreen as a third layout mode here.
 An X window in either tiling or floating mode can be made fullscreen explicitly
@@ -209,7 +220,7 @@ One can leave fullscreen mode with the versatile `exwm-reset`.
 
 ## Workspace
 <!-- ...................................................................... -->
-EXWM by default create 4 workspaces. You may change the number to e.g. 10 with
+EXWM by default creates 4 workspaces. You may change the number to e.g. 10 with
 
 ```elisp
 (setq exwm-workspace-number 10)
@@ -227,6 +238,9 @@ where `[1]` indicates you are currently working in Workspace 1.
 You may now switch to another workspace by pressing the corresponding index,
 or moving `[ ]` with line-editing keys followed by a <kbd>\<return\></kbd>.
 
+`exwm-workspace-switch` optionally accepts an argument to directly switch to
+the target workspace.
+
 An X window can be moved to another workspace with <kbd>C-c v</kbd>.
 
 ## RandR (multi-screen)
@@ -243,10 +257,11 @@ To enable it, add the following code to your `.emacs`:
 The second line actually configures the multiple screens support.
 The variable `exwm-randr-workspace-output-plist` is a property list of the form
 `(workspace-number-1 output-name-1 workspace-number-2 output-name-2 ...)`.
-You may find the output name by invoking `xrandr` utility.
+You can find a list of output names together with their info by invoking
+`xrandr` utility.
 
 `xrandr` should also be used to properly configure RandR for X server when a
-monitor is attached, e.g.:
+monitor is attached/detached, e.g.:
 
 ```shell
 xrandr --output VGA1 --left-of LVDS1 --auto
@@ -265,13 +280,15 @@ So first in your `~/.xinitrc`, put a line
 exec emacs
 ```
 
-Sometimes you should disable access control by prepending a line
+to launch Emacs when X starts.
+Sometimes you should disable access control by prepending a line to this file
+if you get a *No protocol specified* error:
 
 ```shell
 xhost +
 ```
 
-Then EXWM can be launched with
+Then EXWM can be launched in console with
 
 ```
 xinit
@@ -292,10 +309,11 @@ where `vt01` indicates you are starting X from `tty1`.
 #### How to report a bug?
 
 1. Make sure you are using the most updated code (including XELB).
-2. Check the GitHub issues page to see whether this has been reported/fixed.
+2. Check the [issues tracker](https://github.com/ch11ng/exwm/issues) to see
+   whether this has been reported/fixed.
 3. If not, try to reproduce it with the following code in your `.emacs`
    (add it before loading XELB/EXWM; comment out the second line if this bug
-   makes Emacs frozen, and then use <kbd>C-g</kbd> to quit):
+   makes Emacs frozen, then use <kbd>C-g</kbd> to quit):
 
    ```elisp
    (setq debug-on-error t)
