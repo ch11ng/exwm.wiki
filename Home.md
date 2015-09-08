@@ -311,9 +311,10 @@ where `vt01` indicates you are starting X from `tty1`.
 1. Make sure you are using the most updated code (including XELB).
 2. Check the [issues tracker](https://github.com/ch11ng/exwm/issues) to see
    whether this has been reported/fixed.
-3. If not, try to reproduce it with the following code in your `.emacs`
-   (add it before loading XELB/EXWM; comment out the second line if this bug
-   makes Emacs frozen, then use <kbd>C-g</kbd> to quit):
+3. If not, try to reproduce it use a source (rather than byte-compiled)
+   installation with the following code in your `.emacs` (add it before loading
+   XELB/EXWM; comment out the second line if this bug makes Emacs frozen, then
+   use <kbd>C-g</kbd> to quit):
 
    ```elisp
    (setq debug-on-error t)
@@ -330,7 +331,7 @@ where `vt01` indicates you are starting X from `tty1`.
    * The cause of the problem if you have find it out
    * Emacs version, architecture, UI toolkit; system / X server info
 
-#### Is EXWM stable enough to be used in my daily work?
+#### Is EXWM stable enough for daily use?
 
 No, but I think it will be someday.
 In fact I personally use it as my primary X window manager.
