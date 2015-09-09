@@ -380,6 +380,7 @@ Please refer to their documentations for more details.
 * `exwm-workspace-move-window`
 * `exwm-workspace-rename-buffer`
 * `exwm-workspace-switch`
+* `exwm-workspace-switch-to-window`
 
 #### List of hooks
 * `exwm-floating-exit-hook`
