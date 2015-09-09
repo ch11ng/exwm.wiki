@@ -18,6 +18,7 @@ But if there have to be some, here they are (should be easily satisfied):
 * (Optional) `ido-mode`.
 
 ## Installation
+<!-- ...................................................................... -->
 You should first checkout the code of [XELB](https://github.com/ch11ng/xelb)
 and EXWM, then add their source directories to `load-path` like:
 
@@ -307,7 +308,7 @@ where `vt01` indicates you are starting X from `tty1`.
 ### FAQ
 <!-- ...................................................................... -->
 #### How to report a bug?
-
+<!-- ...................................................................... -->
 1. Make sure you are using the most updated code (including XELB).
 2. Check the [issues tracker](https://github.com/ch11ng/exwm/issues) to see
    whether this has been reported/fixed.
@@ -332,18 +333,18 @@ where `vt01` indicates you are starting X from `tty1`.
    * Emacs version, architecture, UI toolkit; system / X server info
 
 #### Is EXWM stable enough for daily use?
-
+<!-- ...................................................................... -->
 No, but I think it will be someday.
 In fact I personally use it as my primary X window manager.
 Please install a secondary one if you really want to try it.
 
 #### Efficiency? Concurrency?
-
+<!-- ...................................................................... -->
 XELB/EXWM are efficient enough to handle most X11 transactions.
 They also run concurrently.
 
 #### Will there be a Wayland port?
-
+<!-- ...................................................................... -->
 Perhaps, but Emacs itself should have a Wayland port first.
 
 As with X11, Wayland is also a network protocol and can be implemented as
@@ -352,6 +353,57 @@ Indeed, I (@ch11ng) once made some (unpublished) POC code, but there is very
 little I can do with it.
 I turns out it's not possible to implement a Wayland compositor (server) with
 pure Elisp; we have to find a workaround.
+
+### Known issues
+<!-- ...................................................................... -->
+#### Issues caused by the single-threaded nature of Emacs
+<!-- ...................................................................... -->
+EXWM runs concurrently, but it is only true when the event loop of Emacs is not
+blocked.
+However, because Emacs is currently single-threaded, this seems inevitable in
+some situations especially when Emacs tries to display some UI widgets:
+
+* Widgets such as menus which have `OverrideRedirect` set may have a chance to
+  work.
+* Other widgets like dialog boxes probably can not work at all:
+  they would keep waiting for responses from the X window manager but
+  unfortunately EXWM would have been blocked by that time.
+
+The workaround to this issue is to avoid the use of these features or turn to
+their text-based alternatives.
+For instance, most menus can be accessed through <kbd>M-\`</kbd>, and dialog
+boxes (including file dialoges) can be disabled by setting `use-dialog-box` to
+nil.
+
+#### Hourglass cursor prevents mouse input
+<!-- ...................................................................... -->
+This issue is closely related to the previous one.
+After certain operations such as reading a large file, hourglass windows would
+be created by Emacs to display the hourglass cursor, but they might not get
+unmapped after that.
+This would make mouse input not functional.
+One possible solution is to press <kbd>F10</kbd> first and then press
+<kbd>esc</kbd> after a few seconds.
+
+#### Input focus issues
+<!-- ...................................................................... -->
+The current mechanism for setting input focus in EXWM is not perfect and might
+fail sometimes.
+A single click on the X window losing focus shall help it acquire the input
+focus again.
+
+#### An issue with `ido-mode`
+<!-- ...................................................................... -->
+When switching to a buffer (not in `exwm-mode`) currently displayed on another
+workspace (frame), `ido-mode` would raise that workspace instead of displaying
+the buffer in the selected Emacs window.
+This is probably an unwanted behavior and can be disabled by adding
+
+```elisp
+(exwm-enable-ido-workaround)
+```
+
+to your `.emacs`.
 
 ### Public interfaces
 <!-- ...................................................................... -->
