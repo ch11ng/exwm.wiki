@@ -210,6 +210,9 @@ An extra Emacs frame is created to hold the X window.
 By default, a floating X window can be moved (or resized) by holding
 <kbd>s-\<down-mouse-1\></kbd> (or <kbd>s-\<down-mouse-3\></kbd>)
 when dragging the mouse.
+You can alternatively move the window with `exwm-floating-move` or resize it
+with `exwm-layout-{enlarge,shrink}-window[-horizontally]` which by default are
+not bound.
 
 We regard fullscreen as a third layout mode here.
 An X window in either tiling or floating mode can be made fullscreen explicitly
@@ -416,6 +419,7 @@ Please refer to their documentations for more details.
 * `exwm-enable`
 * `exwm-enable-ido-workaround`
 * `exwm-floating-hide-mode-line`
+* `exwm-floating-move`
 * `exwm-floating-show-mode-line`
 * `exwm-floating-toggle-floating`
 * `exwm-init`
@@ -425,6 +429,10 @@ Please refer to their documentations for more details.
 * `exwm-input-send-simulation-key`
 * `exwm-input-set-key`
 * `exwm-input-set-simulation-keys`
+* `exwm-layout-enlarge-window`
+* `exwm-layout-enlarge-window-horizontally`
+* `exwm-layout-shrink-window`
+* `exwm-layout-shrink-window-horizontally`
 * `exwm-layout-set-fullscreen`
 * `exwm-layout-unset-fullscreen`
 * `exwm-randr-enable`
