@@ -456,12 +456,14 @@ Please refer to their documentations for more details.
 * `exwm-floating-border-width`
 * `exwm-input-move-event`
 * `exwm-input-resize-event`
+* `exwm-layout-show-all-buffers`
 * `exwm-manage-ping-timeout`
 * `exwm-mode-map`
 * `exwm-input-prefix-keys`
 * `exwm-randr-workspace-output-plist`
 * `exwm-workspace-current-index`
 * `exwm-workspace-number`
+* `exwm-workspace-show-all-buffers`
 
 #### List of buffer-local variables
 * `exwm-class-name`
