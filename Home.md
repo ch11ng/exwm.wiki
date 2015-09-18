@@ -346,6 +346,12 @@ Please install a secondary one if you really want to try it.
 XELB/EXWM are efficient enough to handle most X11 transactions.
 They also run concurrently.
 
+#### Font size too small on HiDPI displays
+<!-- ...................................................................... -->
+This is not an X window manager issue.
+Please refer to [this ArchWiki](https://wiki.archlinux.org/index.php/HiDPI) on
+how to fix this problem.
+
 #### Will there be a Wayland port?
 <!-- ...................................................................... -->
 Perhaps, but Emacs itself should have a Wayland port first.
