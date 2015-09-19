@@ -16,5 +16,6 @@
     - [[FAQ|HOME#faq]]
     - [[Known issues|Home#known-issues]]
     - [[Public interfaces|Home#public-interfaces]]
+    - [[Contributing|Home#contributing]]
 * [[Configuration Example]]
 * [[Screenshots]]
