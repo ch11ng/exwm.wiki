@@ -478,3 +478,21 @@ Please refer to their documentations for more details.
 * `exwm-title`
 * `exwm-transient-for`
 * `exwm-window-type`
+
+### Contributing
+<!-- ...................................................................... -->
+Both XELB and EXWM are dual-hosted on GitHub and GNU Savannah.
+GNU Emacs developers may bypass me and make changes to these projects directly;
+I will keep both repositories in sync.
+However, due to copyright issues we cannot accept
+[significant changes](https://www.gnu.org/prep/maintain/maintain.html#Legally-Significant)
+from other developers.
+If you want to contribute though, you still have several options:
+
+* Complete the copyright assignment paperwork and become a GNU contributor.
+* Instead of implementing a feature, you may introduce the idea.
+* You might as well present a draft implementation so that we'll reimplement
+  it later.
+
+Note that the copyright restriction does not apply to minor changes or
+modifications of the wiki pages here.
