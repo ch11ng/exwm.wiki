@@ -1,21 +1,21 @@
 * [[User Guide|Home]]
-  + [[Prerequisites|Home#prerequisites]]
-  + [[Installation|Home#installation]]
-  + [[Bootstrap|Home#bootstrap]]
-  + [[Conventions|Home#conventions]]
-  + [[Keybindings|Home#keybindings]]
-    - [[Global key bindings|Home#global-key-bindings]]
-    - [[Local key bindings|Home#local-key-bindings]]
-    - [[Simulation keys|Home#simulation-keys]]
-    - [[Button-related key bindings|Home#button-related-key-bindings]]
-  + [[Layout modes|Home#layout-modes]]
-  + [[Workspace|Home#workspace]]
-  + [[RandR (multi-screen)|Home#randr-multi-screen]]
-  + [[One last thing|Home#one-last-thing]]
-  + [[Appendices|Home#appendices]]
-    - [[FAQ|HOME#faq]]
-    - [[Known issues|Home#known-issues]]
-    - [[Public interfaces|Home#public-interfaces]]
-    - [[Contributing|Home#contributing]]
+  + [Prerequisites](../wiki#prerequisites)
+  + [Installation](../wiki#installation)
+  + [Bootstrap](../wiki#bootstrap)
+  + [Conventions](../wiki#conventions)
+  + [Keybindings](../wiki#keybindings)
+    - [Global key bindings](../wiki#global-key-bindings)
+    - [Local key bindings](../wiki#local-key-bindings)
+    - [Simulation keys](../wiki#simulation-keys)
+    - [Button-related key bindings](../wiki#button-related-key-bindings)
+  + [Layout modes](../wiki#layout-modes)
+  + [Workspace](../wiki#workspace)
+  + [RandR (multi-screen)](../wiki#randr-multi-screen)
+  + [One last thing](../wiki#one-last-thing)
+  + [Appendices](../wiki#appendices)
+    - [FAQ](HOME#faq)
+    - [Known issues](../wiki#known-issues)
+    - [Public interfaces](../wiki#public-interfaces)
+    - [Contributing](../wiki#contributing)
 * [[Configuration Example]]
 * [[Screenshots]]
