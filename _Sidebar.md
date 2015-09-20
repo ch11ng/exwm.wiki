@@ -1,4 +1,4 @@
-* [[User Guide|../wiki]]
+* [User Guide](../wiki)
   + [Prerequisites](../wiki#prerequisites)
   + [Installation](../wiki#installation)
   + [Bootstrap](../wiki#bootstrap)
