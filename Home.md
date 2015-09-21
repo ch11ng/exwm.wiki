@@ -19,6 +19,13 @@ But if there have to be some, here they are (should be easily satisfied):
 
 ## Installation
 <!-- ...................................................................... -->
+
+### Install from GNU ELPA
+<!-- ...................................................................... -->
+(Coming soon)
+
+### Install from source
+<!-- ...................................................................... -->
 You should first checkout the code of [XELB](https://github.com/ch11ng/xelb)
 and EXWM, then add their source directories to `load-path` like:
 
@@ -26,6 +33,9 @@ and EXWM, then add their source directories to `load-path` like:
 (add-to-list 'load-path "/path/to/xelb/")
 (add-to-list 'load-path "/path/to/exwm/")
 ```
+
+**Note**: Emacs 24 users should install the `cl-generic` package from GNU ELPA
+as well.
 
 ## Bootstrap
 <!-- ...................................................................... -->
