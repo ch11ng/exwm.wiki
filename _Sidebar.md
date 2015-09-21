@@ -1,6 +1,8 @@
 * [User Guide](../wiki#)
   + [Prerequisites](../wiki#prerequisites)
   + [Installation](../wiki#installation)
+    - [Install from GNU ELPA](../wiki#install-from-gnu-elpa)
+    - [Install from source](../wiki#install-from-source)
   + [Bootstrap](../wiki#bootstrap)
   + [Conventions](../wiki#conventions)
   + [Keybindings](../wiki#keybindings)
