@@ -467,6 +467,7 @@ Please refer to their documentations for more details.
 * `exwm-update-title-hook`
 
 #### List of global variables
+* `exwm-blocking-subrs`
 * `exwm-debug-on` (should be set before loading EXWM)
 * `exwm-floating-border-color`
 * `exwm-floating-border-width`
