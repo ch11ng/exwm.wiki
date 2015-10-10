@@ -13,7 +13,7 @@ But if there have to be some, here they are (should be easily satisfied):
 * GNU Emacs with version higher than 24.4, 25 preferred.
   Also GTK+3 and 64-bit build is preferred.
   You should probably hide menu-bar, tool-bar, scroll-bar etc to work in EXWM
-  or it would be quite wired.
+  or it would be quite weird.
 * X11 server (a recent version please).
 * (Optional) `ido-mode`.
 
@@ -75,7 +75,7 @@ Things dedicated to an `exwm-mode` buffer are said to be *local*;
 otherwise, they are *global*.
 
 An `exwm-mode` buffer has two *input modes*: `line-mode` and `char-mode`
-(these phrases are borrowed from `ansi-mdoe`).
+(these phrases are borrowed from `ansi-mode`).
 They define how key events should be processed.
 In `line-mode`, EXWM intercepts all key events and makes nearly all Emacs key
 bindings available to you except those you explicitly assigned to EXWM.
