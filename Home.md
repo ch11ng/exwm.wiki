@@ -326,12 +326,6 @@ xhost +
 
 Then EXWM can be launched in console with
 
-```
-xinit
-```
-
-On some systems you should instead use
-
 ```shell
 xinit -- vt01
 ```
