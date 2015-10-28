@@ -39,16 +39,38 @@ as well.
 
 ## Bootstrap
 <!-- ...................................................................... -->
-For those impatient: you might start trying EXWM by copying the
-[example configuration](https://github.com/ch11ng/exwm/wiki/Configuration-Example).
+For those impatient: you might start trying EXWM with the following minimal
+steps.
 You should revisit this document later to tweak EXWM if you decide to use it.
+Also, there is an
+[example configuration](https://github.com/ch11ng/exwm/wiki/Configuration-Example)
+that you might find it useful as a starting point.
+
+1. Add following lines to your `.emacs`:
+
+   ```elisp
+   (require 'exwm)
+   (require 'exwm-config)
+   (exwm-config-default)
+   ```
+
+2. Link or copy `xinitrc` (from source directory) to `~/.xinitrc`.
+3. Start EXWM from a console (e.g. tty1) with
+
+   ```shell
+   xinit -- vt01
+   ```
+
+**Note**: Do not use `(exwm-config-default)` in your `.emacs` when you have a
+customized configuration.
 
 P.S. New users often wonder how to properly launch an application in EXWM.
 The answer is it doesn't matter because EXWM is a serious X window manager and
 knows how to do it correctly.
 *Do not* launch applications with <kbd>M-!</kbd> (`shell-command`) though
 as it will block Emacs and therefore freeze EXWM.
-The example configuration provides <kbd>s-&</kbd> to do this conveniently.
+The default/example configuration provides <kbd>s-&</kbd> to do this
+conveniently.
 
 ## Conventions
 <!-- ...................................................................... -->
@@ -431,9 +453,9 @@ when customizing EXWM.
 Please refer to their documentations for more details.
 
 #### List of commands/functions
-* `exwm-disable-ido-workaround`
+* `exwm-config-default`
+* `exwm-config-ido`
 * `exwm-enable`
-* `exwm-enable-ido-workaround`
 * `exwm-floating-hide-mode-line`
 * `exwm-floating-move`
 * `exwm-floating-show-mode-line`
