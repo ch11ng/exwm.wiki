@@ -287,6 +287,10 @@ To enable it, add the following code to your `.emacs`:
 ```elisp
 (require 'exwm-randr)
 (setq exwm-randr-workspace-output-plist '(0 "VGA1"))
+(add-hook 'exwm-randr-screen-change-hook
+          (lambda ()
+            (start-process-shell-command
+             "xrandr" nil "xrandr --output VGA1 --left-of LVDS1 --auto")))
 (exwm-randr-enable)
 ```
 
@@ -294,17 +298,10 @@ The second line actually configures the multiple screens support.
 The variable `exwm-randr-workspace-output-plist` is a property list of the form
 `(workspace-number-1 output-name-1 workspace-number-2 output-name-2 ...)`.
 You can find a list of output names together with their info by invoking
-`xrandr` utility.
+`xrandr` utility with no argument.
 
-`xrandr` should also be used to properly configure RandR for X server when a
-monitor is attached/detached, e.g.:
-
-```shell
-xrandr --output VGA1 --left-of LVDS1 --auto
-```
-
-This example puts output `VGA1` on the left of `LVDS1` and automatically
-resizes the screen.
+The third line puts output `VGA1` on the left of `LVDS1` and automatically
+resizes the screen every time a monitor is attached/detached.
 Please refer to `xrandr(1)` for the detailed usage of `xrandr`.
 
 ## One last thing
@@ -479,6 +476,7 @@ Please refer to their documentations for more details.
 * `exwm-floating-setup-hook`
 * `exwm-init-hook`
 * `exwm-manage-finish-hook`
+* `exwm-randr-screen-change-hook`
 * `exwm-update-class-hook`
 * `exwm-update-title-hook`
 
