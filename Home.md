@@ -403,19 +403,17 @@ some situations especially when Emacs tries to display some UI widgets:
 
 The workaround to this issue is to avoid the use of these features or turn to
 their text-based alternatives.
-For instance, most menus can be accessed through <kbd>M-\`</kbd>, and dialog
-boxes (including file dialoges) can be disabled by setting `use-dialog-box` to
-nil.
+For instance, most menus can be accessed through <kbd>M-\`</kbd>.
 
-#### Hourglass cursor prevents mouse input
+#### ~~Hourglass cursor prevents mouse input~~
 <!-- ...................................................................... -->
-This issue is closely related to the previous one.
+~~This issue is closely related to the previous one.
 After certain operations such as reading a large file, hourglass windows would
 be created by Emacs to display the hourglass cursor, but they might not get
 unmapped after that.
 This would make mouse input not functional.
 One possible solution is to press <kbd>F10</kbd> first and then press
-<kbd>esc</kbd> after a few seconds.
+<kbd>esc</kbd> after a few seconds.~~
 
 #### Input focus issues
 <!-- ...................................................................... -->
