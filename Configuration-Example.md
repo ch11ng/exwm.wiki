@@ -13,9 +13,6 @@ This page contains a fully working example that demonstrates various aspects in 
 ;; Shrink fringes to 1 pixel
 (fringe-mode 1)
 
-;; Disable dialog boxes since they are unusable in EXWM
-(setq use-dialog-box nil)
-
 ;; You may want Emacs to show you the time
 (setq display-time-default-load-average nil)
 (display-time-mode t)
