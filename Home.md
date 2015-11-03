@@ -22,7 +22,8 @@ But if there have to be some, here they are (should be easily satisfied):
 
 ### Install from GNU ELPA
 <!-- ...................................................................... -->
-(Coming soon)
+To install EXWM and all its dependencies, simply invoke
+`M-x package-install RET exwm RET`.
 
 ### Install from source
 <!-- ...................................................................... -->
