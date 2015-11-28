@@ -280,6 +280,14 @@ the target workspace.
 
 An X window can be moved to another workspace with <kbd>C-c v</kbd>.
 
+**Note**: EXWM only shows X windows belonging to the current workspace by
+default.
+You may alter this behavior by assigning `exwm-workspace-show-all-buffers` a
+non-nil value.
+Also, you might want to set `exwm-layout-show-all-buffers` to `t` to allow
+automatically moving X windows from inactive workspaces by switching to their
+associated buffers.
+
 ## RandR (multi-screen)
 <!-- ...................................................................... -->
 The RandR support is optional and disabled by default.
