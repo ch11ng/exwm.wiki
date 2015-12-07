@@ -30,9 +30,9 @@ This page contains a fully working example that demonstrates various aspects in 
 
 ;;;; Below are configurations for EXWM
 
-;; Add paths
-(add-to-list 'load-path "/path/to/xelb/")
-(add-to-list 'load-path "/path/to/exwm/")
+;; Add paths (not required if EXWM is installed from GNU ELPA)
+;(add-to-list 'load-path "/path/to/xelb/")
+;(add-to-list 'load-path "/path/to/exwm/")
 
 ;; Load EXWM
 (require 'exwm)
@@ -70,9 +70,9 @@ This page contains a fully working example that demonstrates various aspects in 
 ;; `exwm-input-set-key' allows you to set a global key binding (available in
 ;; any case). Following are a few examples.
 ;; + We always need a way to go back to line-mode from char-mode
-(exwm-input-set-key (kbd "s-r") 'exwm-reset)
+(exwm-input-set-key (kbd "s-r") #'exwm-reset)
 ;; + Bind a key to switch workspace interactively
-(exwm-input-set-key (kbd "s-w") 'exwm-workspace-switch)
+(exwm-input-set-key (kbd "s-w") #'exwm-workspace-switch)
 ;; + Set shortcuts to switch to a certain workspace.
 (exwm-input-set-key (kbd "s-0")
                     (lambda () (interactive) (exwm-workspace-switch 0)))
@@ -99,7 +99,7 @@ This page contains a fully working example that demonstrates various aspects in 
 ;; `exwm-input-prefix-keys' and then add the key sequence to `exwm-mode-map'.
 ;; The example shorten 'C-c q' to 'C-q'.
 (push ?\C-q exwm-input-prefix-keys)
-(define-key exwm-mode-map [?\C-q] 'exwm-input-send-next-key)
+(define-key exwm-mode-map [?\C-q] #'exwm-input-send-next-key)
 
 ;; The following example demonstrates how to use simulation keys to mimic the
 ;; behavior of Emacs. The argument to `exwm-input-set-simulation-keys' is a
@@ -115,6 +115,10 @@ This page contains a fully working example that demonstrates various aspects in 
    ([?\C-e] . end)
    ([?\M-v] . prior)
    ([?\C-v] . next)))
+
+;; You can hide the mode-line for floating X windows by uncomment the
+;; following line
+;(add-hook 'exwm-floating-setup-hook #'exwm-floating-hide-mode-line)
 
 ;; Do not forget to enable EXWM. It will start by itself when things are ready.
 (exwm-enable)
