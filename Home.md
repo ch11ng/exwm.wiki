@@ -288,6 +288,14 @@ Also, you might want to set `exwm-layout-show-all-buffers` to `t` to allow
 automatically moving X windows from inactive workspaces by switching to their
 associated buffers.
 
+As with normal Emacs frames, the minibuffer and echo area are fixed at the
+bottom of each workspace by default.
+They can be automatically hidden by setting
+`exwm-workspace-minibuffer-position` to either `'bottom` or `'top`, which
+indicates the position of the minibuffer / echo area when it's shown.
+Besides, `exwm-workspace-display-echo-area-timeout` controls the seconds before
+echo area disappears.
+
 ## RandR (multi-screen)
 <!-- ...................................................................... -->
 The RandR support is optional and disabled by default.
@@ -367,12 +375,6 @@ where `vt01` indicates you are starting X from `tty1`.
    * The cause of the problem if you have find it out
    * Emacs version, architecture, UI toolkit; system / X server info
 
-#### Is EXWM stable enough for daily use?
-<!-- ...................................................................... -->
-No, but I think it will be someday.
-In fact I personally use it as my primary X window manager.
-Please install a secondary one if you really want to try it.
-
 #### Efficiency? Concurrency?
 <!-- ...................................................................... -->
 XELB/EXWM are efficient enough to handle most X11 transactions.
@@ -414,6 +416,19 @@ The workaround to this issue is to avoid the use of these features or turn to
 their text-based alternatives.
 For instance, most menus can be accessed through <kbd>M-\`</kbd>.
 
+#### Minor issues related to the auto-hiding echo area
+<!-- ...................................................................... -->
+The auto-hiding echo area can not be activated in certain circumstances:
+
+* Emacs by default echoes keystrokes on echo area on slow input.
+  There seems to be no way to detect such behavior so the auto-hiding echo area
+  feature may cause problems for some users.
+  You can disable keystroke echoing by setting `echo-keystrokes` to `0`.
+* When `tooltip-mode` is disabled, Emacs displays tooltips on echo area, which
+  again is hard to detect.
+  You're encouraged to keep `tooltip-mode` enabled (the default behavior) if you
+  use the auto-hiding minibuffer feature.
+
 #### ~~Hourglass cursor prevents mouse input~~
 <!-- ...................................................................... -->
 ~~This issue is closely related to the previous one.
@@ -426,10 +441,10 @@ One possible solution is to press <kbd>F10</kbd> first and then press
 
 #### Input focus issues
 <!-- ...................................................................... -->
-The current mechanism for setting input focus in EXWM is not perfect and might
+~~The current mechanism for setting input focus in EXWM is not perfect and might
 fail sometimes.
 A single click on the X window losing focus shall help it acquire the input
-focus again.
+focus again.~~
 
 #### An issue with `ido-mode`
 <!-- ...................................................................... -->
@@ -500,6 +515,8 @@ Please refer to their documentations for more details.
 * `exwm-input-prefix-keys`
 * `exwm-randr-workspace-output-plist`
 * `exwm-workspace-current-index`
+* `exwm-workspace-display-echo-area-timeout`
+* `exwm-workspace-minibuffer-position`
 * `exwm-workspace-number`
 * `exwm-workspace-show-all-buffers`
 
