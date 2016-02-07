@@ -182,6 +182,7 @@ Below is a list of mode-specific keys currently found in EXWM:
 |<kbd>C-c m</kbd>| `exwm-floating-toggle-floating` | Toggle between tiling and floating mode |
 |<kbd>C-c q</kbd>| `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> |
 |<kbd>C-c v</kbd>| `exwm-workspace-move-window`    | Move X window to another workspace |
+|<kbd>C-c M</kbd>| `exwm-layout-toggle-mode-line`  | Toggle mode-line |
 
 ### Simulation keys
 <!-- ...................................................................... -->
@@ -199,7 +200,9 @@ One may use `exwm-input-set-simulation-keys` to easily define them, e.g.
    ([?\C-a] . home)
    ([?\C-e] . end)
    ([?\M-v] . prior)
-   ([?\C-v] . next)))
+   ([?\C-v] . next)
+   ([?\C-d] . delete)
+   ([?\C-k] . (S-end delete))))
 ```
 
 This example enables Emacs-like line-editing keys for normal applications.
