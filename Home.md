@@ -469,9 +469,7 @@ Please refer to their documentations for more details.
 * `exwm-config-default`
 * `exwm-config-ido`
 * `exwm-enable`
-* `exwm-floating-hide-mode-line`
 * `exwm-floating-move`
-* `exwm-floating-show-mode-line`
 * `exwm-floating-toggle-floating`
 * `exwm-init`
 * `exwm-input-grab-keyboard`
@@ -482,9 +480,12 @@ Please refer to their documentations for more details.
 * `exwm-input-set-simulation-keys`
 * `exwm-layout-enlarge-window`
 * `exwm-layout-enlarge-window-horizontally`
+* `exwm-layout-hide-mode-line`
+* `exwm-layout-show-mode-line`
 * `exwm-layout-shrink-window`
 * `exwm-layout-shrink-window-horizontally`
 * `exwm-layout-set-fullscreen`
+* `exwm-layout-toggle-mode-line`
 * `exwm-layout-unset-fullscreen`
 * `exwm-randr-enable`
 * `exwm-reset`
