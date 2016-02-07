@@ -114,7 +114,9 @@ This page contains a fully working example that demonstrates various aspects in 
    ([?\C-a] . home)
    ([?\C-e] . end)
    ([?\M-v] . prior)
-   ([?\C-v] . next)))
+   ([?\C-v] . next)
+   ([?\C-d] . delete)
+   ([?\C-k] . (S-end delete))))
 
 ;; You can hide the mode-line for floating X windows by uncomment the
 ;; following line
