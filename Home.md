@@ -419,6 +419,14 @@ The workaround to this issue is to avoid the use of these features or turn to
 their text-based alternatives.
 For instance, most menus can be accessed through <kbd>M-\`</kbd>.
 
+#### Typing is slow to respond in certain cases
+<!-- ...................................................................... -->
+This can happen when you use e.g. xcape, and can be fixed with
+
+```elisp
+(setq xcb:keysyms:auto-update nil)
+```
+
 #### Minor issues related to the auto-hiding echo area
 <!-- ...................................................................... -->
 The auto-hiding echo area can not be activated in certain circumstances:
@@ -442,7 +450,7 @@ This would make mouse input not functional.
 One possible solution is to press <kbd>F10</kbd> first and then press
 <kbd>esc</kbd> after a few seconds.~~
 
-#### Input focus issues
+#### ~~Input focus issues~~
 <!-- ...................................................................... -->
 ~~The current mechanism for setting input focus in EXWM is not perfect and might
 fail sometimes.
