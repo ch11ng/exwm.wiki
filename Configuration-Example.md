@@ -118,9 +118,14 @@ This page contains a fully working example that demonstrates various aspects in 
    ([?\C-d] . delete)
    ([?\C-k] . (S-end delete))))
 
-;; You can hide the mode-line for floating X windows by uncomment the
-;; following line
-;(add-hook 'exwm-floating-setup-hook #'exwm-floating-hide-mode-line)
+;; You can hide the mode-line of floating X windows by uncommenting the
+;; following lines
+;(add-hook 'exwm-floating-setup-hook #'exwm-layout-hide-mode-line)
+;(add-hook 'exwm-floating-exit-hook #'exwm-layout-show-mode-line)
+
+;; You can hide the minibuffer and echo area when they're not used, by
+;; uncommenting the following line
+;(setq exwm-workspace-minibuffer-position 'bottom)
 
 ;; Do not forget to enable EXWM. It will start by itself when things are ready.
 (exwm-enable)
