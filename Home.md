@@ -324,6 +324,18 @@ The third line puts output `VGA1` on the left of `LVDS1` and automatically
 resizes the screen every time a monitor is attached/detached.
 Please refer to `xrandr(1)` for the detailed usage of `xrandr`.
 
+## System tray
+<!-- ...................................................................... -->
+EXWM provides a simple system tray.
+It's disabled by default and can be enabled with the following lines:
+
+```elisp
+(require 'exwm-systemtray)
+(exwm-systemtray-enable)
+```
+
+**Note**: The system tray is displayed on active workspace only.
+
 ## One last thing
 <!-- ...................................................................... -->
 EXWM cannot make an X window manager by itself; you must tell X to do it.
