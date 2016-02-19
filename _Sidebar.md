@@ -13,6 +13,7 @@
   + [Layout modes](../wiki#layout-modes)
   + [Workspace](../wiki#workspace)
   + [RandR (multi-screen)](../wiki#randr-multi-screen)
+  + [System tray](../wiki#system-tray)
   + [One last thing](../wiki#one-last-thing)
   + [Appendices](../wiki#appendices)
     - [FAQ](HOME#faq)
