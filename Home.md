@@ -500,6 +500,7 @@ Please refer to their documentations for more details.
 * `exwm-layout-unset-fullscreen`
 * `exwm-randr-enable`
 * `exwm-reset`
+* `exwm-systemtray-enable`
 * `exwm-workspace-move-window`
 * `exwm-workspace-rename-buffer`
 * `exwm-workspace-switch`
@@ -510,9 +511,11 @@ Please refer to their documentations for more details.
 * `exwm-floating-setup-hook`
 * `exwm-init-hook`
 * `exwm-manage-finish-hook`
+* `exwm-randr-refresh-hook`
 * `exwm-randr-screen-change-hook`
 * `exwm-update-class-hook`
 * `exwm-update-title-hook`
+* `exwm-workspace-switch-hook`
 
 #### List of global variables
 * `exwm-blocking-subrs`
@@ -526,6 +529,8 @@ Please refer to their documentations for more details.
 * `exwm-mode-map`
 * `exwm-input-prefix-keys`
 * `exwm-randr-workspace-output-plist`
+* `exwm-systemtray-height`
+* `exwm-systemtray-icon-gap`
 * `exwm-workspace-current-index`
 * `exwm-workspace-display-echo-area-timeout`
 * `exwm-workspace-minibuffer-position`
