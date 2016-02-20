@@ -175,14 +175,14 @@ Please avoid adding local keys with prefix <kbd>C-c</kbd>;
 they are (as a convention) considered mode-specific and reserved for EXWM.
 Below is a list of mode-specific keys currently found in EXWM:
 
-| Key            | Command                         | Remark |
-|----------------|---------------------------------|--------|
-|<kbd>C-c k</kbd>| `exwm-input-release-keyboard`   | Switch to `char-mode` |
-|<kbd>C-c f</kbd>| `exwm-layout-set-fullscreen`    | Enter fullscreen mode |
-|<kbd>C-c m</kbd>| `exwm-floating-toggle-floating` | Toggle between tiling and floating mode |
-|<kbd>C-c q</kbd>| `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> |
-|<kbd>C-c v</kbd>| `exwm-workspace-move-window`    | Move X window to another workspace |
-|<kbd>C-c M</kbd>| `exwm-layout-toggle-mode-line`  | Toggle mode-line |
+| Key                  | Command                         | Remark |
+|----------------------|---------------------------------|--------|
+|<kbd>C-c C-f</kbd>    | `exwm-layout-set-fullscreen`    | Enter fullscreen mode |
+|<kbd>C-c C-k</kbd>    | `exwm-input-release-keyboard`   | Switch to `char-mode` |
+|<kbd>C-c C-m</kbd>    | `exwm-workspace-move-window`    | Move X window to another workspace |
+|<kbd>C-c C-q</kbd>    | `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> to send multiple keys |
+|<kbd>C-c C-t C-f</kbd>| `exwm-floating-toggle-floating` | Toggle between tiling and floating mode |
+|<kbd>C-c C-t C-m</kbd>| `exwm-layout-toggle-mode-line`  | Toggle mode-line |
 
 ### Simulation keys
 <!-- ...................................................................... -->
