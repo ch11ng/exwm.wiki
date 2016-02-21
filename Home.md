@@ -293,6 +293,9 @@ Also, you might want to set `exwm-layout-show-all-buffers` to `t` to allow
 automatically moving X windows from inactive workspaces by switching to their
 associated buffers.
 
+**Note**: You are not supposed to move floating X windows when
+`exwm-layout-show-all-buffers` is non-nil.
+
 As with normal Emacs frames, the minibuffer and echo area are fixed at the
 bottom of each workspace by default.
 They can be automatically hidden by setting
