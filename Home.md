@@ -171,8 +171,10 @@ You may have to add the prefix key (first key) of the key sequence to
 (define-key exwm-mode-map [?\C-q] 'exwm-input-send-next-key)
 ```
 
-Please avoid adding local keys with prefix <kbd>C-c</kbd>;
-they are (as a convention) considered mode-specific and reserved for EXWM.
+When defining local keys prefixed with <kbd>C-c</kbd>, you're only allowed to
+use letters in the remaining of the sequence.
+Other keys are considered mode-specific and are reserved for either EXWM or
+other minor modes.
 Below is a list of mode-specific keys currently found in EXWM:
 
 | Key                  | Command                         | Remark |
@@ -206,7 +208,7 @@ One may use `exwm-input-set-simulation-keys` to easily define them, e.g.
 ```
 
 This example enables Emacs-like line-editing keys for normal applications.
-Likewise, one should use e.g. <kbd>C-c q C-v</kbd> to send
+Likewise, one should use e.g. <kbd>C-c C-q C-v</kbd> to send
 <kbd>Ctrl</kbd> <kbd>v</kbd> since it's mapped to
 <kbd>next</kbd> (<kbd>PgDn</kbd>).
 
@@ -252,7 +254,7 @@ not bound.
 
 We regard fullscreen as a third layout mode here.
 An X window in either tiling or floating mode can be made fullscreen explicitly
-by invoking <kbd>C-c f</kbd>.
+by invoking <kbd>C-c C-f</kbd>.
 If the X window provides other approaches
 (typically like pressing <kbd>F11</kbd> or clicking a certain menu entry),
 they should also work.
@@ -281,7 +283,7 @@ or moving `[ ]` with line-editing keys followed by a <kbd>\<return\></kbd>.
 `exwm-workspace-switch` optionally accepts an argument to directly switch to
 the target workspace.
 
-An X window can be moved to another workspace with <kbd>C-c v</kbd>.
+An X window can be moved to another workspace with <kbd>C-c C-m</kbd>.
 
 **Note**: EXWM only shows X windows belonging to the current workspace by
 default.
