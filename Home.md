@@ -180,6 +180,7 @@ Below is a list of mode-specific keys currently found in EXWM:
 | Key                  | Command                         | Remark |
 |----------------------|---------------------------------|--------|
 |<kbd>C-c C-f</kbd>    | `exwm-layout-set-fullscreen`    | Enter fullscreen mode |
+|<kbd>C-c C-h</kbd>    | `exwm-floating-hide`            | Hide a floating X window |
 |<kbd>C-c C-k</kbd>    | `exwm-input-release-keyboard`   | Switch to `char-mode` |
 |<kbd>C-c C-m</kbd>    | `exwm-workspace-move-window`    | Move X window to another workspace |
 |<kbd>C-c C-q</kbd>    | `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> to send multiple keys |
@@ -497,6 +498,7 @@ Please refer to their documentations for more details.
 * `exwm-config-default`
 * `exwm-config-ido`
 * `exwm-enable`
+* `exwm-floating-hide`
 * `exwm-floating-move`
 * `exwm-floating-toggle-floating`
 * `exwm-init`
