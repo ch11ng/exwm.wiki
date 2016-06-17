@@ -89,8 +89,7 @@ This page contains a fully working example that demonstrates various aspects in 
                     (lambda (command)
                       (interactive (list (read-shell-command "$ ")))
                       (start-process-shell-command command nil command)))
-;; + 'slock' is a simple X display locker provided by suckless tools. 'i3lock'
-;;   is a more feature-rich alternative.
+;; + 'slock' is a simple X display locker provided by suckless tools.
 (exwm-input-set-key (kbd "s-<f2>")
                     (lambda () (interactive) (start-process "" nil "slock")))
 
