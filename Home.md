@@ -219,6 +219,18 @@ Some of them can be configured to accept synthetic events however.
 For example, you can enable the `allowSendEvents` X resource of `xterm` to
 achieve this.
 
+Simulation keys defined with `exwm-input-set-simulation-keys` are shared among all applications.
+To make this X window-specific, i.e. buffer-local, `exwm-input-set-local-simulation-keys` can be used instead.
+For example, the following lines will disable simulation keys for Firefox:
+
+```elisp
+(add-hook 'exwm-manage-finish-hook
+          (lambda ()
+            (when (and exwm-class-name
+                       (string= exwm-class-name "Firefox"))
+              (exwm-input-set-local-simulation-keys nil))))
+```
+
 ### Button-related key bindings
 <!-- ...................................................................... -->
 Button-related key bindings are only used when moving/resizing an X window.
@@ -507,6 +519,7 @@ Please refer to their documentations for more details.
 * `exwm-input-send-next-key`
 * `exwm-input-send-simulation-key`
 * `exwm-input-set-key`
+* `exwm-input-set-local-simulation-keys`
 * `exwm-input-set-simulation-keys`
 * `exwm-layout-enlarge-window`
 * `exwm-layout-enlarge-window-horizontally`
