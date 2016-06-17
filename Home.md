@@ -171,6 +171,18 @@ You may have to add the prefix key (first key) of the key sequence to
 (define-key exwm-mode-map [?\C-q] 'exwm-input-send-next-key)
 ```
 
+Prefix keys defined in `exwm-input-prefix-keys` are shared among all applications.
+You may modify the local binding of `exwm-input-prefix-keys` to change prefix keys for one specific applications.
+For instance, the following lines will set <kbd>C-c</kbd> as the only prefix key for Firefox (so you can use keys like <kbd>C-x</kbd> normally there):
+
+```elisp
+(add-hook 'exwm-manage-finish-hook
+          (lambda ()
+            (when (and exwm-class-name
+                       (string= exwm-class-name "Firefox"))
+              (setq-local exwm-input-prefix-keys '(?\C-c)))))
+```
+
 When defining local keys prefixed with <kbd>C-c</kbd>, you're only allowed to
 use letters in the remaining of the sequence.
 Other keys are considered mode-specific and are reserved for either EXWM or
