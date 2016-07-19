@@ -12,6 +12,8 @@
     - [Button-related key bindings](../wiki#button-related-key-bindings)
   + [Layout modes](../wiki#layout-modes)
   + [Workspace](../wiki#workspace)
+    - [X window handling among workspaces](../wiki#x-window-handling-among-workspaces)
+    - [Autohide minibuffer & echo area](../wiki#autohide-minibuffer--echo-area)
   + [RandR (multi-screen)](../wiki#randr-multi-screen)
   + [System tray](../wiki#system-tray)
   + [One last thing](../wiki#one-last-thing)
