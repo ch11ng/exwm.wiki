@@ -404,7 +404,7 @@ Sometimes you should disable access control by prepending a line to this file
 if you get a *No protocol specified* error:
 
 ```shell
-xhost +
+xhost +SI:localuser:$USER
 ```
 
 Then EXWM can be launched in console with
