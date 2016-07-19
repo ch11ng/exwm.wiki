@@ -287,28 +287,42 @@ One can leave fullscreen mode with the versatile `exwm-reset`.
 
 ## Workspace
 <!-- ...................................................................... -->
-EXWM by default creates 4 workspaces. You may change the number to e.g. 10 with
+EXWM supports workspaces and they can be created or removed on-the-fly.
+EXWM by default creates 1 initial workspace.
+You may change the number to e.g. 4 with
 
 ```elisp
-(setq exwm-workspace-number 10)
+(setq exwm-workspace-number 4)
 ```
 
 `exwm-workspace-switch`, when called with no argument, allows you to switch
 workspace interactively.
 You will be provided with a prompt like
 
-```
- 0 [1] 2  3
-```
+<pre><b>Workspace [+/-]:</b> 0 [1] 2  3 4 5 6 7 8 9 10 11 12 13 14 15 </pre>
 
-where `[1]` indicates you are currently working in Workspace 1.
+where `[1]` indicates you are currently working in Workspace 1
+(the index is zero-based).
 You may now switch to another workspace by pressing the corresponding index,
-or moving `[ ]` with line-editing keys followed by a <kbd>\<return\></kbd>.
+or moving `[ ]` with line-editing keys followed by <kbd>\<return\></kbd>.
+You may also press <kbd>+</kbd> to create an empty workspace at the end,
+or <kbd>-</kbd> to remove the current workspace.
 
 `exwm-workspace-switch` optionally accepts an argument to directly switch to
 the target workspace.
+The workspace would be created if it does not exist yet
+(together with previous non-existent ones).
 
-An X window can be moved to another workspace with <kbd>C-c C-m</kbd>.
+A workspace can be moved to another position with `exwm-workspace-move`,
+and the positions of two workspaces can be interchanged with
+`exwm-workspace-swap`.
+
+### X window handling among workspaces
+<!-- ...................................................................... -->
+An X window can be moved to another workspace with <kbd>C-c C-m</kbd>,
+or `exwm-workspace-move-window`.
+An X window on another workspace can be bring to the current one with
+`exwm-workspace-switch-to-buffer`.
 
 **Note**: EXWM only shows X windows belonging to the current workspace by
 default.
@@ -321,13 +335,18 @@ associated buffers.
 **Note**: You are not supposed to move floating X windows when
 `exwm-layout-show-all-buffers` is non-nil.
 
-As with normal Emacs frames, the minibuffer and echo area are fixed at the
+### Autohide minibuffer & echo area
+<!-- ...................................................................... -->
+As with normal Emacs frames,
+the minibuffer and echo area (sharing the same mini-window) are fixed at the
 bottom of each workspace by default.
-They can be automatically hidden by setting
+They can be detached and automatically shown/hidden/resized by setting
 `exwm-workspace-minibuffer-position` to either `'bottom` or `'top`, which
-indicates the position of the minibuffer / echo area when it's shown.
-Besides, `exwm-workspace-display-echo-area-timeout` controls the seconds before
-echo area disappears.
+indicates the position of the minibuffer & echo area when they appear.
+The minibuffer is shown when it's entered and hidden when exited.
+The echo area is shown there're new messages and hidden after a certain amount
+of time, which is controled by `exwm-workspace-display-echo-area-timeout`
+(in seconds).
 
 ## RandR (multi-screen)
 <!-- ...................................................................... -->
