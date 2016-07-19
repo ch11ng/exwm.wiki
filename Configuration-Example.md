@@ -73,15 +73,10 @@ This page contains a fully working example that demonstrates various aspects in 
 (exwm-input-set-key (kbd "s-r") #'exwm-reset)
 ;; + Bind a key to switch workspace interactively
 (exwm-input-set-key (kbd "s-w") #'exwm-workspace-switch)
-;; + Set shortcuts to switch to a certain workspace.
-(exwm-input-set-key (kbd "s-0")
-                    (lambda () (interactive) (exwm-workspace-switch 0)))
-(exwm-input-set-key (kbd "s-1")
-                    (lambda () (interactive) (exwm-workspace-switch 1)))
-(exwm-input-set-key (kbd "s-2")
-                    (lambda () (interactive) (exwm-workspace-switch 2)))
-(exwm-input-set-key (kbd "s-3")
-                    (lambda () (interactive) (exwm-workspace-switch 3)))
+;; + Bind "s-0" to "s-9" to switch to the corresponding workspace.
+(dotimes (i 10)
+  (exwm-input-set-key (kbd (format "s-%d" i))
+                      `(lambda () (interactive) (exwm-workspace-switch ,i))))
 ;; + Application launcher ('M-&' also works if the output buffer does not
 ;;   bother you). Note that there is no need for processes to be created by
 ;;   Emacs.
