@@ -511,23 +511,6 @@ The auto-hiding echo area can not be activated in certain circumstances:
   You're encouraged to keep `tooltip-mode` enabled (the default behavior) if you
   use the auto-hiding minibuffer feature.
 
-#### ~~Hourglass cursor prevents mouse input~~
-<!-- ...................................................................... -->
-~~This issue is closely related to the previous one.
-After certain operations such as reading a large file, hourglass windows would
-be created by Emacs to display the hourglass cursor, but they might not get
-unmapped after that.
-This would make mouse input not functional.
-One possible solution is to press <kbd>F10</kbd> first and then press
-<kbd>esc</kbd> after a few seconds.~~
-
-#### ~~Input focus issues~~
-<!-- ...................................................................... -->
-~~The current mechanism for setting input focus in EXWM is not perfect and might
-fail sometimes.
-A single click on the X window losing focus shall help it acquire the input
-focus again.~~
-
 #### An issue with `ido-mode`
 <!-- ...................................................................... -->
 When switching to a buffer (not in `exwm-mode`) currently displayed on another
