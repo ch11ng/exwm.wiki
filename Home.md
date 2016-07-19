@@ -112,6 +112,11 @@ globally grabbed key sequences.
 `exwm-mode` buffers are created in `line-mode` by default.
 We will discuss how to switch input mode later.
 
+Every `exwm-mode` buffer also has a major mode menu,
+from which most commands or other features are accessible.
+However it has the limitation that you can not access it from other buffers,
+so use it as a reference/reminder rather than totally relying on it.
+
 As a tiling X window manger, EXWM manages X windows in a *tiling* layout by
 default.
 However, if an X window explicitly requires it, EXWM can alternatively manage
