@@ -545,8 +545,12 @@ Please refer to their documentations for more details.
 * `exwm-randr-enable`
 * `exwm-reset`
 * `exwm-systemtray-enable`
+* `exwm-workspace-add`
+* `exwm-workspace-delete`
+* `exwm-workspace-move`
 * `exwm-workspace-move-window`
 * `exwm-workspace-rename-buffer`
+* `exwm-workspace-swap`
 * `exwm-workspace-switch`
 * `exwm-workspace-switch-to-buffer`
 
@@ -559,6 +563,7 @@ Please refer to their documentations for more details.
 * `exwm-randr-screen-change-hook`
 * `exwm-update-class-hook`
 * `exwm-update-title-hook`
+* `exwm-workspace-list-change-hook`
 * `exwm-workspace-switch-hook`
 
 #### List of global variables
