@@ -309,19 +309,17 @@ You may change the number to e.g. 4 with
 workspace interactively.
 You will be provided with a prompt like
 
-<pre><b>Workspace [+/-]:</b> 0 [1] 2  3 4 5 6 7 8 9 10 11 12 13 14 15 </pre>
+<pre><b>Workspace [+/-]:</b> 0 [1] 2  3 </pre>
 
 where `[1]` indicates you are currently working in Workspace 1
 (the index is zero-based).
 You may now switch to another workspace by pressing the corresponding index,
 or moving `[ ]` with line-editing keys followed by <kbd>\<return\></kbd>.
-You may also press <kbd>+</kbd> to create an empty workspace at the end,
-or <kbd>-</kbd> to remove the current workspace.
-
+You may also press <kbd>+</kbd> (`exwm-workspace-add`) to create an empty
+workspace at the end, or <kbd>-</kbd> (`exwm-workspace-delete`) to remove the
+current workspace.
 `exwm-workspace-switch` optionally accepts an argument to directly switch to
 the target workspace.
-The workspace would be created if it does not exist yet
-(together with previous non-existent ones).
 
 A workspace can be moved to another position with `exwm-workspace-move`,
 and the positions of two workspaces can be interchanged with
@@ -357,6 +355,16 @@ The minibuffer is shown when it's entered and hidden when exited.
 The echo area is shown there're new messages and hidden after a certain amount
 of time, which is controled by `exwm-workspace-display-echo-area-timeout`
 (in seconds).
+
+The autohide minibuffer & echo area can be attached back with
+`exwm-workspace-attach-minibuffer`, and then detached again with
+`exwm-workspace-detach-minibuffer`.
+
+**Note**: `exwm-workspace-attach-minibuffer` requires no dock/panel at the same
+place to work.
+For example, if `exwm-workspace-minibuffer-position` is set to `'bottom`, then
+there shouldn't be any dock/panel at the bottom of the screen if you want to
+attach the autohide minibuffer & echo area.
 
 ## RandR (multi-screen)
 <!-- ...................................................................... -->
@@ -498,18 +506,22 @@ This can happen when you use e.g. xcape, and can be fixed with
 (setq xcb:keysyms:auto-update nil)
 ```
 
-#### Minor issues related to the auto-hiding echo area
+#### Minor issues related to the autohide echo area
 <!-- ...................................................................... -->
-The auto-hiding echo area can not be activated in certain circumstances:
+The autohide echo area can not be activated in certain circumstances:
 
 * Emacs by default echoes keystrokes on echo area on slow input.
-  There seems to be no way to detect such behavior so the auto-hiding echo area
+  There seems to be no way to detect such behavior so the autohide echo area
   feature may cause problems for some users.
   You can disable keystroke echoing by setting `echo-keystrokes` to `0`.
 * When `tooltip-mode` is disabled, Emacs displays tooltips on echo area, which
   again is hard to detect.
   You're encouraged to keep `tooltip-mode` enabled (the default behavior) if you
-  use the auto-hiding minibuffer feature.
+  use the autohide minibuffer feature.
+
+Note you can always use `exwm-workspace-attach-minibuffer` and
+`exwm-workspace-detach-minibuffer` to temporarily pin the echo area
+(and also the minibuffer).
 
 #### An issue with `ido-mode`
 <!-- ...................................................................... -->
@@ -558,7 +570,9 @@ Please refer to their documentations for more details.
 * `exwm-reset`
 * `exwm-systemtray-enable`
 * `exwm-workspace-add`
+* `exwm-workspace-attach-minibuffer`
 * `exwm-workspace-delete`
+* `exwm-workspace-detach-minibuffer`
 * `exwm-workspace-move`
 * `exwm-workspace-move-window`
 * `exwm-workspace-rename-buffer`
