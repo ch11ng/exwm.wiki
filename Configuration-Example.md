@@ -41,6 +41,9 @@ This page contains a fully working example that demonstrates various aspects in 
 (require 'exwm-config)
 (exwm-config-ido)
 
+;; Set the initial number of workspaces.
+(setq exwm-workspace-number 4)
+
 ;; All buffers created in EXWM mode are named "*EXWM*". You may want to change
 ;; it in `exwm-update-class-hook' and `exwm-update-title-hook', which are run
 ;; when a new window class name or title is available. Here's some advice on
