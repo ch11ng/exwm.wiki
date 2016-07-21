@@ -79,7 +79,9 @@ This page contains a fully working example that demonstrates various aspects in 
 ;; + Bind "s-0" to "s-9" to switch to the corresponding workspace.
 (dotimes (i 10)
   (exwm-input-set-key (kbd (format "s-%d" i))
-                      `(lambda () (interactive) (exwm-workspace-switch ,i))))
+                      `(lambda ()
+                         (interactive)
+                         (exwm-workspace-switch-create ,i))))
 ;; + Application launcher ('M-&' also works if the output buffer does not
 ;;   bother you). Note that there is no need for processes to be created by
 ;;   Emacs.
