@@ -309,17 +309,32 @@ You may change the number to e.g. 4 with
 workspace interactively.
 You will be provided with a prompt like
 
-<pre><b>Workspace [+/-]:</b> 0 [1] 2  3 </pre>
+<pre><b>Switch to [+/-]:</b> 0 [1] 2  3 </pre>
 
 where `[1]` indicates you are currently working in Workspace 1
 (the index is zero-based).
 You may now switch to another workspace by pressing the corresponding index,
 or moving `[ ]` with line-editing keys followed by <kbd>\<return\></kbd>.
-You may also press <kbd>+</kbd> (`exwm-workspace-add`) to create an empty
-workspace at the end, or <kbd>-</kbd> (`exwm-workspace-delete`) to remove the
-current workspace.
 `exwm-workspace-switch` optionally accepts an argument to directly switch to
 the target workspace.
+
+There're several ways to add and/or remove workspaces:
++ Some workspace related commands, such as `exwm-workspace-switch`, when
+  called interactively provide prompts including the tag `[+/-]`.
+  You may then press <kbd>+</kbd> to create an empty workspace *at the end*,
+  or <kbd>-</kbd> to remove the *selected* workspace.
++ The command `exwm-workspace-switch-create`,
+  similar to`exwm-workspace-switch`,
+  automatically creates missing workspaces when given an out-of-range index.
++ The commands `exwm-workspace-add`/`exwm-workspace-delete` allow you to
+  add/delete a workspace at a certain position.
+  When called interactively, `exwm-workspace-add` adds a workspace at the end
+  (and switch to it), whereas `exwm-workspace-delete` deletes the current
+  workspace.
++ Emacs frame keys (prefixed with <kbd>C-x 5</kbd>)
+  also provide a way to manage workspaces.
+  However, since there're other kinds of Emacs frames in EXWM such as those
+  used in floating X windows, be careful not be mess up them.
 
 A workspace can be moved to another position with `exwm-workspace-move`,
 and the positions of two workspaces can be interchanged with
@@ -578,6 +593,7 @@ Please refer to their documentations for more details.
 * `exwm-workspace-rename-buffer`
 * `exwm-workspace-swap`
 * `exwm-workspace-switch`
+* `exwm-workspace-switch-create`
 * `exwm-workspace-switch-to-buffer`
 
 #### List of hooks
@@ -611,6 +627,7 @@ Please refer to their documentations for more details.
 * `exwm-workspace-minibuffer-position`
 * `exwm-workspace-number`
 * `exwm-workspace-show-all-buffers`
+* `exwm-workspace-switch-create-limit`
 
 #### List of buffer-local variables
 * `exwm-class-name`
