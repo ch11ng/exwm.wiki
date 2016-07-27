@@ -287,6 +287,10 @@ You can alternatively move the window with `exwm-floating-move` or resize it
 with `exwm-layout-{enlarge,shrink}-window[-horizontally]` which by default are
 not bound.
 
+**Note**: X windows will automatically be made floating whenever appropriate
+(e.g. the applications explicitly request),
+unless `exwm-manage-force-tiling` is set to non-nil.
+
 We regard fullscreen as a third layout mode here.
 An X window in either tiling or floating mode can be made fullscreen explicitly
 by invoking <kbd>C-c C-f</kbd>.
@@ -616,6 +620,7 @@ Please refer to their documentations for more details.
 * `exwm-input-move-event`
 * `exwm-input-resize-event`
 * `exwm-layout-show-all-buffers`
+* `exwm-manage-force-tiling`
 * `exwm-manage-ping-timeout`
 * `exwm-mode-map`
 * `exwm-input-prefix-keys`
