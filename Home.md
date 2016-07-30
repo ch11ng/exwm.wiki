@@ -517,9 +517,9 @@ The workaround to this issue is to avoid the use of these features or turn to
 their text-based alternatives.
 For instance, most menus can be accessed through <kbd>M-\`</kbd>.
 
-#### Typing is slow to respond in certain cases
+#### ~~Typing is slow to respond in certain cases~~
 <!-- ...................................................................... -->
-This can happen when you use e.g. xcape, and can be fixed with
+~~This can happen when you use e.g. xcape, and can be fixed with~~
 
 ```elisp
 (setq xcb:keysyms:auto-update nil)
