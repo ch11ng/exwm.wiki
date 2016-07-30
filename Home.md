@@ -447,6 +447,9 @@ xinit -- vt01
 
 where `vt01` indicates you are starting X from `tty1`.
 
+Quitting EXWM is as easy as how you do in Emacs (<kbd>C-x C-c</kbd> perhaps).
+You can also restart EXWM in place with `exwm-restart`.
+
 ## Appendices
 <!-- ...................................................................... -->
 ### FAQ
@@ -587,6 +590,7 @@ Please refer to their documentations for more details.
 * `exwm-layout-unset-fullscreen`
 * `exwm-randr-enable`
 * `exwm-reset`
+* `exwm-restart`
 * `exwm-systemtray-enable`
 * `exwm-workspace-add`
 * `exwm-workspace-attach-minibuffer`
