@@ -565,6 +565,11 @@ when customizing EXWM.
 Please refer to their documentations for more details.
 
 #### List of commands/functions
+* `exwm-cm-enable`
+* `exwm-cm-set-opacity`
+* `exwm-cm-start`
+* `exwm-cm-stop`
+* `exwm-cm-toggle`
 * `exwm-config-default`
 * `exwm-config-ido`
 * `exwm-enable`
@@ -618,6 +623,7 @@ Please refer to their documentations for more details.
 
 #### List of global variables
 * `exwm-blocking-subrs`
+* `exwm-cm-opacity`
 * `exwm-debug-on` (should be set before loading EXWM)
 * `exwm-floating-border-color`
 * `exwm-floating-border-width`
