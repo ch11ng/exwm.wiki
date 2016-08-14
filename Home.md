@@ -410,6 +410,42 @@ The third line puts output `VGA1` on the left of `LVDS1` and automatically
 resizes the screen every time a monitor is attached/detached.
 Please refer to `xrandr(1)` for the detailed usage of `xrandr`.
 
+## Compositing manager
+<!-- ...................................................................... -->
+A compositing manager is responsible for providing visual effects such as
+transparency.
+In X11 a compositing manager is most often a window manager with the
+compositing functionality built-in.
+There're also some standalone solutions designed for working with lightweight
+window managers.
+But since EXWM does not (and probably will never) work with any of these,
+a compositing manager module is provided.
+This module is optional and is disabled by default.
+To use it, add the following lines to your `.emacs`.
+
+```elisp
+(require 'exwm-cm)
+;; Make all Emacs frames opaque.
+(setq window-system-default-frame-alist '((x . ((alpha . 100)))))
+;; Assign everything else a 80% opacity.
+(setq exwm-cm-opacity 80)
+(exwm-cm-enable)
+```
+
+You can comment out the last line and start/stop the compositing manager with
+`exwm-cm-start` / `exwm-cm-stop` (or `exwm-cm-toggle`) instead.
+The opacity of an X window can be modified with `exwm-cm-set-opacity`,
+otherwise it'll fall back to use the value of `exwm-cm-opacity`.
+The opacity of Emacs frames (workspace frames, floating frames, etc) can be
+modified with the `alpha` frame parameter; this can be done either by setting
+`window-system-default-frame-alist` just like the example above, or by calling
+`set-frame-parameter` at any time.
+If the `alpha` frame parameter is not set, the opacity of frames will also use
+the value of `exwm-cm-opacity`.
+
+**Note**: Some utilities for setting opacity might not be used here, since they
+won't set the value on the correct X window.
+
 ## System tray
 <!-- ...................................................................... -->
 EXWM provides a simple system tray.
