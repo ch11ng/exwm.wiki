@@ -520,6 +520,31 @@ You can also restart EXWM in place with `exwm-restart`.
 XELB/EXWM are efficient enough to handle most X11 transactions.
 They also run concurrently.
 
+#### How to send <kbd>C-c</kbd> to \*Term\*?
+<!-- ...................................................................... -->
+<kbd>C-c</kbd> is frequently used in terminal emulators, but since it's by
+default a prefix key in EXWM, it won't get received by applications normally.
+Here are some workarounds:
+* Use `ansi-term` instead.
+* Switch to `char-mode` (<kbd>C-c C-k</kbd>) temporarily.
+* Use `exwm-input-send-next-key` (bound to <kbd>C-c C-q</kbd> by default).
+* Configure EXWM to send <kbd>C-c</kbd> with <kbd>C-c C-c</kbd>.
+For XTerm as an example
+(this example also clears other prefix keys except <kbd>C-x</kbd>):
+```elisp
+(add-hook 'exwm-manage-finish-hook
+          (lambda ()
+            (when (and exwm-class-name
+                       (string= exwm-class-name "XTerm"))
+              (setq-local exwm-input-prefix-keys '(?\C-x))
+              (exwm-input-set-local-simulation-keys '(([?\C-c ?\C-c] . ?\C-c))))))
+```
+
+**Note**:
+* Due to a bug in Emacs 25, the last approach does not work with it.
+* For last two approaches see also [Simulation keys](#simulation-keys)
+for the note for XTerm.
+
 #### Font size too small on HiDPI displays
 <!-- ...................................................................... -->
 This is not an X window manager issue.
