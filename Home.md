@@ -526,24 +526,40 @@ They also run concurrently.
 default a prefix key in EXWM, it won't get received by applications normally.
 Here are some workarounds:
 * Use `ansi-term` instead.
-* Switch to `char-mode` (<kbd>C-c C-k</kbd>) temporarily.
-* Use `exwm-input-send-next-key` (bound to <kbd>C-c C-q</kbd> by default).
-* Configure EXWM to send <kbd>C-c</kbd> with <kbd>C-c C-c</kbd>.
-For XTerm as an example
-(this example also clears other prefix keys except <kbd>C-x</kbd>):
-```elisp
-(add-hook 'exwm-manage-finish-hook
-          (lambda ()
-            (when (and exwm-class-name
-                       (string= exwm-class-name "XTerm"))
-              (setq-local exwm-input-prefix-keys '(?\C-x))
-              (exwm-input-set-local-simulation-keys '(([?\C-c ?\C-c] . ?\C-c))))))
-```
+* Work with terminal emulators in `char-mode`.
+* Use `exwm-input-send-next-key` (bound to <kbd>C-c C-q</kbd> by default) to
+  send <kbd>C-c</kbd>.
 
-**Note**:
-* Due to a bug in Emacs 25, the last approach does not work with it.
-* For last two approaches see also [Simulation keys](#simulation-keys)
-for the note for XTerm.
+  **Note**: See also [Simulation keys](#simulation-keys) for the note on XTerm.
+
+* Remove <kbd>C-c</kbd> from prefix keys (you should make sure there's no
+  simulation keys prefixed with <kbd>C-c</kbd>).
+  As a side-effect, all mode-specific keys won't be accessible from the
+  keyboard.
+  An example for XTerm:
+
+  ```elisp
+  (add-hook 'exwm-manage-finish-hook
+            (lambda ()
+              (when (and exwm-class-name
+                         (string= exwm-class-name "XTerm"))
+                (setq-local exwm-input-prefix-keys '(?\C-x)))))
+  ```
+
+* Configure EXWM to send <kbd>C-c</kbd> with <kbd>C-c C-c</kbd>.
+  An example for XTerm:
+
+  ```elisp
+  (add-hook 'exwm-manage-finish-hook
+            (lambda ()
+              (when (and exwm-class-name
+                         (string= exwm-class-name "XTerm"))
+                (exwm-input-set-local-simulation-keys '(([?\C-c ?\C-c] . ?\C-c))))))
+  ```
+
+  **Note**: This approach does not work with Emacs 25 due to a bug of Emacs.
+
+  **Note**: See also [Simulation keys](#simulation-keys) for the note on XTerm.
 
 #### Font size too small on HiDPI displays
 <!-- ...................................................................... -->
