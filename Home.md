@@ -661,6 +661,7 @@ Please refer to their documentations for more details.
 * `exwm-input-set-key`
 * `exwm-input-set-local-simulation-keys`
 * `exwm-input-set-simulation-keys`
+* `exwm-input-toggle-keyboard`
 * `exwm-layout-enlarge-window`
 * `exwm-layout-enlarge-window-horizontally`
 * `exwm-layout-hide-mode-line`
@@ -668,6 +669,7 @@ Please refer to their documentations for more details.
 * `exwm-layout-shrink-window`
 * `exwm-layout-shrink-window-horizontally`
 * `exwm-layout-set-fullscreen`
+* `exwm-layout-toggle-fullscreen`
 * `exwm-layout-toggle-mode-line`
 * `exwm-layout-unset-fullscreen`
 * `exwm-randr-enable`
