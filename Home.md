@@ -712,6 +712,7 @@ Please refer to their documentations for more details.
 * `exwm-manage-force-tiling`
 * `exwm-manage-ping-timeout`
 * `exwm-mode-map`
+* `exwm-input-line-mode-passthrough`
 * `exwm-input-prefix-keys`
 * `exwm-randr-workspace-output-plist`
 * `exwm-systemtray-height`
