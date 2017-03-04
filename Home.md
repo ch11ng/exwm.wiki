@@ -597,12 +597,15 @@ The workaround to this issue is to avoid the use of these features or turn to
 their text-based alternatives.
 For instance, most menus can be accessed through <kbd>M-\`</kbd>.
 
-#### ~~Typing is slow to respond in certain cases~~
+#### Unable to resize an X window by dragging its right edge
 <!-- ...................................................................... -->
-~~This can happen when you use e.g. xcape, and can be fixed with~~
+This issue occurs with non-floating X windows.
+If you are used to resize Emacs windows this way,
+please enable `window-divider-mode` as a workaround:
 
 ```elisp
-(setq xcb:keysyms:auto-update nil)
+(setq window-divider-default-right-width 1)
+(window-divider-mode)
 ```
 
 #### Minor issues related to the autohide echo area
