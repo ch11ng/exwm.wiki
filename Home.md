@@ -105,8 +105,8 @@ otherwise, they are *global*.
 An `exwm-mode` buffer has two *input modes*: `line-mode` and `char-mode`
 (these phrases are borrowed from `ansi-mode`).
 They define how key events should be processed.
-In `line-mode`, EXWM intercepts all key events and makes nearly all Emacs key
-bindings available to you except those you explicitly assigned to EXWM.
+In `line-mode`, EXWM intercepts all key events and sends applications only keys
+not explicitly assigned.
 Whereas in `char-mode`, EXWM does no interception but only responds to those
 globally grabbed key sequences.
 `exwm-mode` buffers are created in `line-mode` by default.
