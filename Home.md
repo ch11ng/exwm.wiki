@@ -7,7 +7,7 @@ It will be updated accordingly as EXWM evolves.
 Please consider helping improve this document.
 
 **Note**: Tiling window managers like EXWM are usually configured as standalone
-applications without desktop environments / sesseion managers.
+applications without desktop environments / session managers.
 However it's possible to substitute the window managers of certain desktop
 enviromments (e.g. LXDE) with EXWM.
 Most contents in this document still apply there.
