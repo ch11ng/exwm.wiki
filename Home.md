@@ -722,6 +722,7 @@ Please refer to their documentations for more details.
 * `exwm-systemtray-icon-gap`
 * `exwm-workspace-current-index`
 * `exwm-workspace-display-echo-area-timeout`
+* `exwm-workspace-index-map`
 * `exwm-workspace-minibuffer-position`
 * `exwm-workspace-number`
 * `exwm-workspace-show-all-buffers`
