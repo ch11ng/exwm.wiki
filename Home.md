@@ -83,10 +83,9 @@ conveniently.
 This section discusses some conventions which you should make clear before
 going through the rest of this document.
 
-**Note**: All configuration code should be put in your `.emacs`
-(rather than evaluated after EXWM has finished starting)
-unless otherwise specified.
-Also don't forget to put `(exwm-enable)` there to actually enable EXWM.
+**Note**: EXWM must be enabled with `(exwm-enable)` (this is already taken care of in `(exwm-config-default)`) _before the first Emacs frame is spawned_.  Thus you should add `(exwm-enable)` to your `.emacs`.
+It's always safe to call `exwm-enable`: EXWM will just complain it's unable to start if there is another window manager.
+It is also possible to start EXWM from the Emacs daemon: `emacs --daemon -f exwm-enable`.
 
 An *X window* in this document exclusively refers to a top-level X window
 created by an application.
