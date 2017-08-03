@@ -586,6 +586,17 @@ little I can do with it.
 I turns out it's not possible to implement a Wayland compositor (server) with
 pure Elisp; we have to find a workaround.
 
+#### What about a status bar?
+<!-- ...................................................................... -->
+EXWM does not provide a status bar itself but it is known to run well together with [dzen2](http://robm.github.io/dzen/) or xf-panel.
+
+For dzen, you can put something like this in your `.xinitrc`:
+```shell
+watch date | dzen2 -dock -p &
+exec emacs
+```
+Alternatively, Emacs has various mode-line / minibuffer monitors, such as the builtins `display-time` and `display-battery-mode` or the [symon](https://github.com/zk-phi/symon) package.
+
 ### Known issues
 <!-- ...................................................................... -->
 #### Issues caused by the single-threaded nature of Emacs
