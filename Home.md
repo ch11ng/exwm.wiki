@@ -470,10 +470,10 @@ to launch Emacs when X starts.  Alternatively, if you want to run the daemon:
 ```shell
 exec emacsclient -a "" -c
 ```
-And if you want to leave `(exwm-enable)` out of your config (not that it does any harm):
+And if you want to leave `(exwm-enable)` out of your config (which does no harm anyway):
 ```shell
 emacs --daemon -f exwm-enable
-exec emacsclient -a
+exec emacsclient -c
 ```
 
 Sometimes you should disable access control by prepending a line to this file
