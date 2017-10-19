@@ -106,16 +106,26 @@ This page contains a fully working example that demonstrates various aspects in 
 ;; DEST is what EXWM actually sends to application. Note that SRC must be a key
 ;; sequence (of type vector or string), while DEST can also be a single key.
 (exwm-input-set-simulation-keys
- '(([?\C-b] . left)
-   ([?\C-f] . right)
-   ([?\C-p] . up)
-   ([?\C-n] . down)
-   ([?\C-a] . home)
-   ([?\C-e] . end)
-   ([?\M-v] . prior)
-   ([?\C-v] . next)
-   ([?\C-d] . delete)
-   ([?\C-k] . (S-end delete))))
+ '(
+    ;; movement
+    ([?\C-b] . left)
+    ([?\M-b] . C-left)
+    ([?\C-f] . right)
+    ([?\M-f] . C-right)
+    ([?\C-p] . up)
+    ([?\C-n] . down)
+    ([?\C-a] . home)
+    ([?\C-e] . end)
+    ([?\M-v] . prior)
+    ([?\C-v] . next)
+    ([?\C-d] . delete)
+    ([?\C-k] . (S-end delete))
+    ;; cut/paste.
+    ([?\C-w] . ?\C-x)
+    ([?\M-w] . ?\C-c)
+    ([?\C-y] . ?\C-v)
+    ;; search
+    ([?\C-s] . ?\C-f)))
 
 ;; You can hide the mode-line of floating X windows by uncommenting the
 ;; following lines
