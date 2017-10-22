@@ -657,6 +657,18 @@ This is probably an unwanted behavior and can be disabled by adding
 
 to your `.emacs`.
 
+#### Desktop-save-mode does not save on exit
+<!-- ...................................................................... -->
+
+This depends on how you fire up Emacs (e.g. as a daemon).
+`C-x C-c` is bound to `save-buffers-kill-terminal`, which will exit the client
+but not the daemon.  The latter might be force-killed before it has time to run
+through all the hooks in `kill-emacs-hook` (`desktop-kill` among others).
+
+A simple fix is to call `save-buffers-kill-emacs` instead:
+
+	(global-set-key (kbd "C-x C-c") 'save-buffers-kill-emacs)
+
 ### Public interfaces
 <!-- ...................................................................... -->
 This section contains lists of public interfaces that you might find useful
