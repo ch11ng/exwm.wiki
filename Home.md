@@ -21,6 +21,8 @@ But if there have to be some, here they are (should be easily satisfied):
   You should probably hide menu-bar, tool-bar, scroll-bar etc to work in EXWM
   or it would be quite weird.
 * X11 server (a recent version please).
+* `dbus-launch`
+* `gnome-settings-daemon`
 
 ## Installation
 <!-- ...................................................................... -->
