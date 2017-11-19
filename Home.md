@@ -16,10 +16,10 @@ Most contents in this document still apply there.
 <!-- ...................................................................... -->
 There's no specific prerequisite indeed.
 But if there have to be some, here they are (should be easily satisfied):
-* GNU Emacs with version higher than 24.4, 25 preferred.
-  Also GTK+3 and 64-bit build is preferred.
-  You should probably hide menu-bar, tool-bar, scroll-bar etc to work in EXWM
-  or it would be quite weird.
+* GNU Emacs with a version higher than 24.4, preferably 25 or higher versions.
+  Also 64-bit build or 32-bit build with `--with-wide-int` set is preferred.
+  You should probably hide menu-bar, tool-bar, scroll-bar etc to make more room
+  for X windows.
 * X11 server (a recent version please).
 * `dbus-launch`
 * `gnome-settings-daemon`
@@ -567,7 +567,8 @@ Here are some workarounds:
                 (exwm-input-set-local-simulation-keys '(([?\C-c ?\C-c] . ?\C-c))))))
   ```
 
-  **Note**: This approach does not work with Emacs 25 due to a bug of Emacs.
+  **Note**: This approach does not work with Emacs 25/26 due to a bug of Emacs
+  which is fixed in Emacs 27.
 
   **Note**: See also [Simulation keys](#simulation-keys) for the note on XTerm.
 
