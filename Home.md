@@ -787,3 +787,8 @@ If you want to contribute though, you still have several options:
 
 Note that the copyright restriction does not apply to minor changes or
 modifications of the wiki pages here.
+
+
+### Third-party extensions
+
+* [Helm-EXWM](https://github.com/emacs-helm/helm-exwm): Helm sources and functions for browsing and switching to EXWM buffers.
