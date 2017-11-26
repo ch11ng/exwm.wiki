@@ -522,8 +522,9 @@ You can also restart EXWM in place with `exwm-restart`.
    * A detailed description of the problem, perhaps with contents from
    `*Backtrace*` and `*Messages*` buffers
    * Minimal steps to reproduce it
-   * The cause of the problem if you have find it out
-   * Emacs version, architecture, UI toolkit; system / X server info
+   * The possible cause of the problem (like some special configuration)
+   * Emacs version, architecture, UI toolkit and system info
+   * X server version (`Xorg -version`)
 
 #### Efficiency? Concurrency?
 <!-- ...................................................................... -->
