@@ -2,7 +2,7 @@
 This page contains a fully working example that demonstrates various aspects in the configuration of EXWM.
 
 ### Configuration of Emacs init file
-`~/.emacs`:
+`~/.emacs.d/init.d`:
 
 ```elisp
 ;; Disable menu-bar, tool-bar and scroll-bar to increase the usable space
