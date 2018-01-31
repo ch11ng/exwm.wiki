@@ -411,6 +411,24 @@ The third line puts output `VGA1` on the left of `LVDS1` and automatically
 resizes the screen every time a monitor is attached/detached.
 Please refer to `xrandr(1)` for the detailed usage of `xrandr`.
 
+If you are looking for an automated behavior to only enable the
+connected external screen (and automatically revert to the internal
+screen after disconnection), here is an example that can be added to
+`exwm-randr-screen-change-hook`:
+
+```elisp
+(defun exwm-auto-toggle-screen ()
+  (with-temp-buffer
+    (call-process "xrandr" nil t nil)
+    (beginning-of-buffer)
+    (if (search-forward "VGA1 connected" nil 'noerror)
+        (start-process-shell-command
+         "xrandr" nil "xrandr --output VGA1 --primary --auto --output LVDS1 --off")
+      (start-process-shell-command
+       "xrandr" nil "xrandr --output LVDS1 --auto"))))
+```
+
+
 ## Compositing manager
 <!-- ...................................................................... -->
 A compositing manager is responsible for providing visual effects such as
