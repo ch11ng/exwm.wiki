@@ -12,6 +12,9 @@ However it's possible to substitute the window managers of certain desktop
 enviromments (e.g. LXDE) with EXWM.
 Most contents in this document still apply there.
 
+**Note**: As of 0.17 EXWM provides a Customize interface and most configuration
+options discussed here are also available there.
+
 ## Prerequisites
 <!-- ...................................................................... -->
 There's no specific prerequisite indeed.
@@ -21,8 +24,8 @@ But if there have to be some, here they are (should be easily satisfied):
   You should probably hide menu-bar, tool-bar, scroll-bar etc to make more room
   for X windows.
 * X11 server (a recent version please).
-* `dbus-launch`
-* `gnome-settings-daemon`
+* (optional) `dbus-launch`.
+* (optional) `gnome-settings-daemon` (or other setting daemons).
 
 ## Installation
 <!-- ...................................................................... -->
@@ -215,20 +218,21 @@ Below is a list of mode-specific keys currently found in EXWM:
 A simulation key exploits a local key binding to map one key sequence to
 another and send it to the X window.
 There are no predefined simulation keys in EXWM.
-One may use `exwm-input-set-simulation-keys` to easily define them, e.g.
+One may customize `exwm-input-simulation-keys` to easily define them.
+One may also set its value directly:
 
 ```elisp
-(exwm-input-set-simulation-keys
- '(([?\C-b] . left)
-   ([?\C-f] . right)
-   ([?\C-p] . up)
-   ([?\C-n] . down)
-   ([?\C-a] . home)
-   ([?\C-e] . end)
-   ([?\M-v] . prior)
-   ([?\C-v] . next)
-   ([?\C-d] . delete)
-   ([?\C-k] . (S-end delete))))
+(setq exwm-input-simulation-keys
+      '(([?\C-b] . [left])
+        ([?\C-f] . [right])
+        ([?\C-p] . [up])
+        ([?\C-n] . [down])
+        ([?\C-a] . [home])
+        ([?\C-e] . [end])
+        ([?\M-v] . [prior])
+        ([?\C-v] . [next])
+        ([?\C-d] . [delete])
+        ([?\C-k] . [S-end delete])))
 ```
 
 This example enables Emacs-like line-editing keys for normal applications.
@@ -431,39 +435,9 @@ screen after disconnection), here is an example that can be added to
 
 ## Compositing manager
 <!-- ...................................................................... -->
-A compositing manager is responsible for providing visual effects such as
-transparency.
-In X11 a compositing manager is most often a window manager with the
-compositing functionality built-in.
-There're also some standalone solutions designed for working with lightweight
-window managers.
-But since EXWM does not (and probably will never) work with any of these,
-a compositing manager module is provided.
-This module is optional and is disabled by default.
-To use it, add the following lines to your `.emacs`.
+As of 0.17 EXWM supports thrid-party compositing managers and the builtin one
+are no longer provided.
 
-```elisp
-(require 'exwm-cm)
-;; Make all Emacs frames opaque.
-(setq window-system-default-frame-alist '((x . ((alpha . 100)))))
-;; Assign everything else a 80% opacity.
-(setq exwm-cm-opacity 80)
-(exwm-cm-enable)
-```
-
-You can comment out the last line and start/stop the compositing manager with
-`exwm-cm-start` / `exwm-cm-stop` (or `exwm-cm-toggle`) instead.
-The opacity of an X window can be modified with `exwm-cm-set-opacity`,
-otherwise it'll fall back to use the value of `exwm-cm-opacity`.
-The opacity of Emacs frames (workspace frames, floating frames, etc) can be
-modified with the `alpha` frame parameter; this can be done either by setting
-`window-system-default-frame-alist` just like the example above, or by calling
-`set-frame-parameter` at any time.
-If the `alpha` frame parameter is not set, the opacity of frames will also use
-the value of `exwm-cm-opacity`.
-
-**Note**: Some utilities for setting opacity might not be used here, since they
-won't set the value on the correct X window.
 
 ## System tray
 <!-- ...................................................................... -->
@@ -698,13 +672,9 @@ when customizing EXWM.
 Please refer to their documentations for more details.
 
 #### List of commands/functions
-* `exwm-cm-enable`
-* `exwm-cm-set-opacity`
-* `exwm-cm-start`
-* `exwm-cm-stop`
-* `exwm-cm-toggle`
 * `exwm-config-default`
 * `exwm-config-ido`
+* `exwm-config-misc`
 * `exwm-enable`
 * `exwm-floating-hide`
 * `exwm-floating-move`
@@ -721,10 +691,10 @@ Please refer to their documentations for more details.
 * `exwm-layout-enlarge-window`
 * `exwm-layout-enlarge-window-horizontally`
 * `exwm-layout-hide-mode-line`
+* `exwm-layout-set-fullscreen`
 * `exwm-layout-show-mode-line`
 * `exwm-layout-shrink-window`
 * `exwm-layout-shrink-window-horizontally`
-* `exwm-layout-set-fullscreen`
 * `exwm-layout-toggle-fullscreen`
 * `exwm-layout-toggle-mode-line`
 * `exwm-layout-unset-fullscreen`
@@ -743,43 +713,46 @@ Please refer to their documentations for more details.
 * `exwm-workspace-switch`
 * `exwm-workspace-switch-create`
 * `exwm-workspace-switch-to-buffer`
+* `exwm-workspace-toggle-minibuffer`
 
-#### List of hooks
-* `exwm-floating-exit-hook`
-* `exwm-floating-setup-hook`
+#### List of user options
 * `exwm-init-hook`
-* `exwm-manage-finish-hook`
-* `exwm-randr-refresh-hook`
-* `exwm-randr-screen-change-hook`
+* `exwm-exit-hook`
 * `exwm-update-class-hook`
 * `exwm-update-title-hook`
-* `exwm-workspace-list-change-hook`
-* `exwm-workspace-switch-hook`
-
-#### List of global variables
 * `exwm-blocking-subrs`
-* `exwm-cm-opacity`
-* `exwm-debug-on` (should be set before loading EXWM)
+* `exwm-floating-setup-hook`
+* `exwm-floating-exit-hook`
 * `exwm-floating-border-color`
 * `exwm-floating-border-width`
+* `exwm-input-prefix-keys`
 * `exwm-input-move-event`
 * `exwm-input-resize-event`
-* `exwm-layout-show-all-buffers`
-* `exwm-manage-force-tiling`
-* `exwm-manage-ping-timeout`
-* `exwm-mode-map`
 * `exwm-input-line-mode-passthrough`
-* `exwm-input-prefix-keys`
+* `exwm-input-simulation-keys`
+* `exwm-layout-show-all-buffers`
+* `exwm-manage-finish-hook`
+* `exwm-manage-force-tiling`
+* `exwm-randr-refresh-hook`
+* `exwm-randr-screen-change-hook`
 * `exwm-randr-workspace-output-plist`
 * `exwm-systemtray-height`
 * `exwm-systemtray-icon-gap`
-* `exwm-workspace-current-index`
-* `exwm-workspace-display-echo-area-timeout`
+* `exwm-workspace-switch-hook`
+* `exwm-workspace-list-change-hook`
+* `exwm-workspace-show-all-buffers`
+* `exwm-workspace-number`
 * `exwm-workspace-index-map`
 * `exwm-workspace-minibuffer-position`
-* `exwm-workspace-number`
-* `exwm-workspace-show-all-buffers`
+* `exwm-workspace-display-echo-area-timeout`
 * `exwm-workspace-switch-create-limit`
+
+#### List of global variables (other than user options)
+* `exwm-debug-on` (should be set before loading EXWM)
+* `exwm-manage-ping-timeout`
+* `exwm-mode-map`
+* `exwm-workspace-current-index`
+* `exwm-workspace-index-map`
 
 #### List of buffer-local variables
 * `exwm-class-name`
