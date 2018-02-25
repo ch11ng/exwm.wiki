@@ -567,6 +567,20 @@ Here are some workarounds:
 
   **Note**: See also [Simulation keys](#simulation-keys) for the note on XTerm.
 
+#### How to make focus follows mouse?
+<!-- ...................................................................... -->
+You will need to set `mouse-autoselect-window` and `focus-follows-mouse`
+_BEFORE_ loading EXWM, i.e.
+
+```elisp
+(setq mouse-autoselect-window t
+      focus-follows-mouse t)
+
+[...]
+
+(require 'exwm)
+```
+
 #### Font size too small on HiDPI displays
 <!-- ...................................................................... -->
 This is not an X window manager issue.
