@@ -567,7 +567,7 @@ Here are some workarounds:
 
   **Note**: See also [Simulation keys](#simulation-keys) for the note on XTerm.
 
-#### How to make focus follows mouse?
+#### How to make focus follow mouse?
 <!-- ...................................................................... -->
 You will need to set `mouse-autoselect-window` and `focus-follows-mouse`
 _BEFORE_ loading EXWM, i.e.
@@ -575,6 +575,10 @@ _BEFORE_ loading EXWM, i.e.
 ```elisp
 (setq mouse-autoselect-window t
       focus-follows-mouse t)
+
+[...]
+
+(package-initialize)
 
 [...]
 
