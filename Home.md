@@ -246,8 +246,10 @@ Some of them can be configured to accept synthetic events however.
 For example, you can enable the `allowSendEvents` X resource of `xterm` to
 achieve this.
 
-Simulation keys defined with `exwm-input-set-simulation-keys` are shared among all applications.
-To make this X window-specific, i.e. buffer-local, `exwm-input-set-local-simulation-keys` can be used instead.
+Simulation keys defined in `exwm-input-simulation-keys` are shared among all
+applications.
+To make this X window-specific, i.e. buffer-local,
+`exwm-input-set-local-simulation-keys` can be used instead.
 For example, the following lines will disable simulation keys for Firefox:
 
 ```elisp
