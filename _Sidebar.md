@@ -23,5 +23,6 @@
     - [Known issues](../wiki#known-issues)
     - [Public interfaces](../wiki#public-interfaces)
     - [Contributing](../wiki#contributing)
+* [[Installation on macOS]]
 * [[Configuration Example]]
 * [[Screenshots]]
