@@ -591,6 +591,16 @@ This is not an X window manager issue.
 Please refer to [this ArchWiki](https://wiki.archlinux.org/index.php/HiDPI) on
 how to fix this problem.
 
+#### Java applications not drawing properly
+<!-- ...................................................................... -->
+Java assumes most WMs reparent X windows.
+To make Java applications aware that EXWM is a non-reparenting WM, please add
+the following line to `~/.xinitrc`:
+
+```shell
+export _JAVA_AWT_WM_NONREPARENTING=1
+```
+
 #### Will there be a Wayland port?
 <!-- ...................................................................... -->
 Perhaps, but Emacs itself should have a Wayland port first.
