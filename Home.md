@@ -9,7 +9,7 @@ Please consider helping improve this document.
 **Note**: Tiling window managers like EXWM are usually configured as standalone
 applications without desktop environments / session managers.
 However it's possible to substitute the window managers of certain desktop
-enviromments (e.g. LXDE) with EXWM.
+environments (e.g. LXDE) with EXWM.
 Most contents in this document still apply there.
 
 **Note**: As of 0.17 EXWM provides a Customize interface and most configuration
@@ -88,9 +88,13 @@ conveniently.
 This section discusses some conventions which you should make clear before
 going through the rest of this document.
 
-**Note**: EXWM must be enabled with `(exwm-enable)` (this is already taken care of in `(exwm-config-default)`) _before the first Emacs frame is spawned_.  Thus you should add `(exwm-enable)` to your `.emacs`.
-It's always safe to call `exwm-enable`: EXWM will just complain it's unable to start if there is another window manager.
-It is also possible to start EXWM from the Emacs daemon: `emacs --daemon -f exwm-enable`.
+**Note**: EXWM must be enabled with `(exwm-enable)` (this is already taken care
+of in `(exwm-config-default)`) _before the first Emacs frame is spawned_.
+Thus you should add `(exwm-enable)` to your `.emacs`.
+It's always safe to call `exwm-enable`: EXWM will just complain it's unable to
+start if there is another window manager.
+It is also possible to start EXWM from the Emacs daemon:
+`emacs --daemon -f exwm-enable`.
 
 An *X window* in this document exclusively refers to a top-level X window
 created by an application.
@@ -185,9 +189,12 @@ You may have to add the prefix key (first key) of the key sequence to
 (define-key exwm-mode-map [?\C-q] 'exwm-input-send-next-key)
 ```
 
-Prefix keys defined in `exwm-input-prefix-keys` are shared among all applications.
-You may modify the local binding of `exwm-input-prefix-keys` to change prefix keys for one specific applications.
-For instance, the following lines will set <kbd>C-c</kbd> as the only prefix key for Firefox (so you can use keys like <kbd>C-x</kbd> normally there):
+Prefix keys defined in `exwm-input-prefix-keys` are shared among all
+applications.
+You may modify the local binding of `exwm-input-prefix-keys` to change prefix
+keys for one specific applications.
+For instance, the following lines will set <kbd>C-c</kbd> as the only prefix
+key for Firefox (so you can use keys like <kbd>C-x</kbd> normally there):
 
 ```elisp
 (add-hook 'exwm-manage-finish-hook
@@ -379,7 +386,7 @@ They can be detached and automatically shown/hidden/resized by setting
 indicates the position of the minibuffer & echo area when they appear.
 The minibuffer is shown when it's entered and hidden when exited.
 The echo area is shown there're new messages and hidden after a certain amount
-of time, which is controled by `exwm-workspace-display-echo-area-timeout`
+of time, which is controlled by `exwm-workspace-display-echo-area-timeout`
 (in seconds).
 
 The autohide minibuffer & echo area can be attached back with
@@ -437,7 +444,7 @@ screen after disconnection), here is an example that can be added to
 
 ## Compositing manager
 <!-- ...................................................................... -->
-As of 0.17 EXWM supports thrid-party compositing managers and the builtin one
+As of 0.17 EXWM supports third-party compositing managers and the builtin one
 are no longer provided.
 
 
@@ -466,7 +473,8 @@ to launch Emacs when X starts.  Alternatively, if you want to run the daemon:
 ```shell
 exec emacsclient -a "" -c
 ```
-And if you want to leave `(exwm-enable)` out of your config (which does no harm anyway):
+And if you want to leave `(exwm-enable)` out of your config (which does no
+harm anyway):
 ```shell
 emacs --daemon -f exwm-enable
 exec emacsclient -c
@@ -614,14 +622,17 @@ pure Elisp; we have to find a workaround.
 
 #### What about a status bar?
 <!-- ...................................................................... -->
-EXWM does not provide a status bar itself but it is known to run well together with [dzen2](http://robm.github.io/dzen/) or xf-panel.
+EXWM does not provide a status bar itself but it is known to run well together
+with [dzen2](http://robm.github.io/dzen/) or xf-panel.
 
 For dzen, you can put something like this in your `.xinitrc`:
 ```shell
 watch date | dzen2 -dock -p &
 exec emacs
 ```
-Alternatively, Emacs has various mode-line / minibuffer monitors, such as the builtins `display-time` and `display-battery-mode` or the [symon](https://github.com/zk-phi/symon) package.
+Alternatively, Emacs has various mode-line / minibuffer monitors, such as the
+builtins `display-time` and `display-battery-mode` or the
+[symon](https://github.com/zk-phi/symon) package.
 
 ### Known issues
 <!-- ...................................................................... -->
@@ -663,8 +674,8 @@ The autohide echo area can not be activated in certain circumstances:
   You can disable keystroke echoing by setting `echo-keystrokes` to `0`.
 * When `tooltip-mode` is disabled, Emacs displays tooltips on echo area, which
   again is hard to detect.
-  You're encouraged to keep `tooltip-mode` enabled (the default behavior) if you
-  use the autohide minibuffer feature.
+  You're encouraged to keep `tooltip-mode` enabled (the default behavior) if
+  you use the autohide minibuffer feature.
 
 Note you can always use `exwm-workspace-attach-minibuffer` and
 `exwm-workspace-detach-minibuffer` to temporarily pin the echo area
@@ -810,7 +821,59 @@ If you want to contribute though, you still have several options:
 Note that the copyright restriction does not apply to minor changes or
 modifications of the wiki pages here.
 
-
 ### Third-party extensions
+<!-- ...................................................................... -->
+* [Helm-EXWM](https://github.com/emacs-helm/helm-exwm): Helm sources and
+functions for browsing and switching to EXWM buffers.
 
-* [Helm-EXWM](https://github.com/emacs-helm/helm-exwm): Helm sources and functions for browsing and switching to EXWM buffers.
+### Changelog
+<!-- ...................................................................... -->
+This is a brief record of major changes made to each release.
+
+#### 0.18
+<!-- ...................................................................... -->
+
+What's new:
+
+* Add support for replacing / being replaced by other window managers.
+  `exwm-init` and `exwm-exit` can also be used to manually start/stop EXWM.
+* The Customize interface now supports customizing global keys.
+* Add per-application support for tweaking the initial states of an individual
+  application.
+  It can be accessed via the `exwm-manage-configurations` user option.
+* Mode-specific keys are now enabled by default without the need to add their
+  prefix keys to `exwm-input-prefix-keys`.
+* `exwm-workspace-switch`, `exwm-workspace-switch-create`,
+  `exwm-workspace-move` and `exwm-workspace-move-window` now support prefix
+  arguments.
+
+Major fixes:
+
+* X windows not being hidden after switching workspace.
+* Fullscreen X window misbehaves after switching workspace.
+* `display-buffer-in-side-window` not working with X windows.
+
+#### 0.17
+<!-- ...................................................................... -->
+
+What's new:
+
+* Make EXWM a non-reparenting window manager.
+  As a result third-party compositing managers are now supported and the
+  built-in one (`exwm-cm`) is thus deprecated.
+* Add a new Customize interface for accessing most features.
+  It can be accessed via <kbd>M-x customize RET</kbd> and then selecting
+  `Applications` / `EXWM`.
+* Add support for 'focus follows mouse' (requiring `mouse-autoselect-window`
+  and `focus-follows-mouse` both being set).
+* Add support for `input-decode-map`, `local-function-key-map` and
+  `key-translation-map` which can be used for tweaking line-mode.
+* Add support for displaying floating X windows on all workspaces (by setting
+  _NET_WM_DESKTOP to `0xffffffff`).
+
+Major fixes:
+
+* Wrong context-menu position for Firefox.
+* Global keys not updated after keyboard update.
+* Docks not accessible after quitting fullscreen mode.
+* Emacs crashes after resizing the width/height of a floating X window to 0.
