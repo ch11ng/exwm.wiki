@@ -23,6 +23,8 @@
     - [Known issues](../wiki#known-issues)
     - [Public interfaces](../wiki#public-interfaces)
     - [Contributing](../wiki#contributing)
+    - [Third-party extensions](../wiki#third-party-extensions)
+    - [Changelog](../wiki#changelog)
 * [[Installation on macOS]]
 * [[Configuration Example]]
 * [[Screenshots]]
