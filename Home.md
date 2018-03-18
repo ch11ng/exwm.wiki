@@ -752,6 +752,7 @@ Please refer to their documentations for more details.
 * `exwm-floating-exit-hook`
 * `exwm-floating-border-color`
 * `exwm-floating-border-width`
+* `exwm-input-global-keys`
 * `exwm-input-prefix-keys`
 * `exwm-input-move-event`
 * `exwm-input-resize-event`
@@ -759,7 +760,9 @@ Please refer to their documentations for more details.
 * `exwm-input-simulation-keys`
 * `exwm-layout-show-all-buffers`
 * `exwm-manage-finish-hook`
+* `exwm-manage-configurations`
 * `exwm-manage-force-tiling`
+* `exwm-manage-ping-timeout`
 * `exwm-randr-refresh-hook`
 * `exwm-randr-screen-change-hook`
 * `exwm-randr-workspace-output-plist`
@@ -776,10 +779,8 @@ Please refer to their documentations for more details.
 
 #### List of global variables (other than user options)
 * `exwm-debug-on` (should be set before loading EXWM)
-* `exwm-manage-ping-timeout`
 * `exwm-mode-map`
 * `exwm-workspace-current-index`
-* `exwm-workspace-index-map`
 
 #### List of buffer-local variables
 * `exwm-class-name`
