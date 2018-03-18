@@ -181,27 +181,9 @@ default.
 Local key bindings are only available in `line-mode`.
 The only way to make a local key binding is to modify `exwm-mode-map` with e.g.
 `define-key`.
-You may have to add the prefix key (first key) of the key sequence to
-`exwm-input-prefix-keys` if the prefix key is not already there, e.g.
 
 ```elisp
-(push ?\C-q exwm-input-prefix-keys)
 (define-key exwm-mode-map [?\C-q] 'exwm-input-send-next-key)
-```
-
-Prefix keys defined in `exwm-input-prefix-keys` are shared among all
-applications.
-You may modify the local binding of `exwm-input-prefix-keys` to change prefix
-keys for one specific applications.
-For instance, the following lines will set <kbd>C-c</kbd> as the only prefix
-key for Firefox (so you can use keys like <kbd>C-x</kbd> normally there):
-
-```elisp
-(add-hook 'exwm-manage-finish-hook
-          (lambda ()
-            (when (and exwm-class-name
-                       (string= exwm-class-name "Firefox"))
-              (setq-local exwm-input-prefix-keys '(?\C-c)))))
 ```
 
 When defining local keys prefixed with <kbd>C-c</kbd>, you're only allowed to
@@ -219,6 +201,12 @@ Below is a list of mode-specific keys currently found in EXWM:
 |<kbd>C-c C-q</kbd>    | `exwm-input-send-next-key`      | Send a single key to the X window;<br />can be prefixed with <kbd>C-u</kbd> to send multiple keys |
 |<kbd>C-c C-t C-f</kbd>| `exwm-floating-toggle-floating` | Toggle between tiling and floating mode |
 |<kbd>C-c C-t C-m</kbd>| `exwm-layout-toggle-mode-line`  | Toggle mode-line |
+
+The following snippet can be used to completely disable mode-specific keys:
+
+```elisp
+(define-key exwm-mode-map (kbd "C-c") nil)
+```
 
 ### Simulation keys
 <!-- ...................................................................... -->
