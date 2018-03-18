@@ -352,7 +352,7 @@ There're several ways to add and/or remove workspaces:
 + Emacs frame keys (prefixed with <kbd>C-x 5</kbd>)
   also provide a way to manage workspaces.
   However, since there're other kinds of Emacs frames in EXWM such as those
-  used in floating X windows, be careful not be mess up them.
+  used in floating X windows, be careful not to mess them up.
 
 A workspace can be moved to another position with `exwm-workspace-move`,
 and the positions of two workspaces can be interchanged with
