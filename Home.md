@@ -533,20 +533,6 @@ Here are some workarounds:
 
   **Note**: See also [Simulation keys](#simulation-keys) for the note on XTerm.
 
-* Remove <kbd>C-c</kbd> from prefix keys (you should make sure there's no
-  simulation keys prefixed with <kbd>C-c</kbd>).
-  As a side-effect, all mode-specific keys won't be accessible from the
-  keyboard.
-  An example for XTerm:
-
-  ```elisp
-  (add-hook 'exwm-manage-finish-hook
-            (lambda ()
-              (when (and exwm-class-name
-                         (string= exwm-class-name "XTerm"))
-                (setq-local exwm-input-prefix-keys '(?\C-x)))))
-  ```
-
 * Configure EXWM to send <kbd>C-c</kbd> with <kbd>C-c C-c</kbd>.
   An example for XTerm:
 
