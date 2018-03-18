@@ -164,17 +164,29 @@ Global key bindings are available in both `line-mode` and `char-mode`.
 They even work in normal buffers; take this into account when you make a global
 key binding.
 
-There is no global key bindings predefined in EXWM by default,
-but you can easily make one with `exwm-input-set-key` which works precisely
-like `global-set-key`.
-Key bindings in the following table are recommended but again, *not* bound by
-default.
+Global key bindings can be defined by customizing `exwm-input-global-keys`.
+By default there is no global key biding.
+Key bindings in the following table are recommended however:
 
-| Key            | Command                     | Remark |
-|----------------|-----------------------------|--------|
-| <kbd>s-r</kbd> | `exwm-reset`                | Switch to `line-mode`;<br />exit fullscreen mode;<br />refresh layout |
-| <kbd>s-w</kbd> | `exwm-workspace-switch`     | Interactively switch workspace |
-| <kbd>s-N</kbd> | `(exwm-workspace-switch N)` | Switch to workspace `N` (`N` is a digit) |
+| Key            | Command                            | Remark |
+|----------------|------------------------------------|--------|
+| <kbd>s-r</kbd> | `exwm-reset`                       | Switch to `line-mode`;<br />exit fullscreen mode;<br />refresh layout |
+| <kbd>s-w</kbd> | `exwm-workspace-switch`            | Interactively switch workspace |
+| <kbd>s-N</kbd> | `(exwm-workspace-switch-create N)` | Switch to workspace `N` (`N` is a digit) |
+
+If you decide to setting `exwm-input-global-keys` directly, here is an sample:
+
+```elisp
+(setq exwm-input-global-keys
+      `(([?\s-r] . exwm-reset)
+        ([?\s-w] . exwm-workspace-switch)
+        ,@(mapcar (lambda (i)
+                    `(,(kbd (format "s-%d" i)) .
+                      (lambda ()
+                        (interactive)
+                        (exwm-workspace-switch-create ,i))))
+                  (number-sequence 0 9))))
+```
 
 ### Local key bindings
 <!-- ...................................................................... -->
