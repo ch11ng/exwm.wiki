@@ -174,7 +174,7 @@ Key bindings in the following table are recommended however:
 | <kbd>s-w</kbd> | `exwm-workspace-switch`            | Interactively switch workspace |
 | <kbd>s-N</kbd> | `(exwm-workspace-switch-create N)` | Switch to workspace `N` (`N` is a digit) |
 
-If you decide to setting `exwm-input-global-keys` directly, here is an sample:
+If you decide to set `exwm-input-global-keys` directly, here is an example:
 
 ```elisp
 (setq exwm-input-global-keys
