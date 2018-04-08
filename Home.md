@@ -620,6 +620,14 @@ Alternatively, Emacs has various mode-line / minibuffer monitors, such as the
 builtins `display-time` and `display-battery-mode` or the
 [symon](https://github.com/zk-phi/symon) package.
 
+#### How to set the default *input mode* to `char-mode`?
+
+You can simply do 
+
+```elisp
+(setq exwm-manage-configurations '((t char-mode t))).
+```
+
 ### Known issues
 <!-- ...................................................................... -->
 #### Issues caused by the single-threaded nature of Emacs
