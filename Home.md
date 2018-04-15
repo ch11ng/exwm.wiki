@@ -688,6 +688,21 @@ This is probably an unwanted behavior and can be disabled by adding
 
 to your `.emacs`.
 
+
+#### An issue with `ediff-mode` in magit
+<!-- ...................................................................... -->
+When in magit, when pressing 'e' to open ediff mode for the selected hunk, magit seems to create a new frame, but instead of showing something, the screen goes black.
+From EXWM point of view a new workspace has been created, but it is non-trivial to go back to the original workspace, because the minibuffer etc. are all missing.
+
+This is can be worked around by adding
+
+```elisp
+(setq ediff-window-setup-function 'ediff-setup-windows-plain)
+```
+
+to your `.emacs`.
+
+
 #### Desktop-save-mode does not save on exit
 <!-- ...................................................................... -->
 
