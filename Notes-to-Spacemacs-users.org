@@ -1,0 +1,20 @@
+* Leader key
+  In order to access leader key bindings from EXWM apps you can do something like this:
+  #+begin_src emacs-lisp
+  (push ?\M-m exwm-input-prefix-keys)
+  #+end_src
+  However, it's probably would be more convenient to set =dotspacemacs-emacs-leader-key= to be "s-SPC"
+  and then instead of the snippet above, do this:
+  #+begin_src emacs-lisp
+    (push ?\s-\  exwm-input-prefix-keys) ;; note double whitespace after the second backslash
+  #+end_src
+* Simulation keys
+  in order for "simulation keys" feature to work properly you may need to do the following:
+  #+begin_src emacs-lisp
+    (evil-set-initial-state 'exwm-mode 'emacs)
+  #+end_src
+* Floating windows
+  Spacemacs layouts (AKA persps) can mess things up for floating windows, you may need this:
+  #+begin_src emacs-lisp
+    (setq persp-init-frame-behaviour nil)
+  #+end_src
