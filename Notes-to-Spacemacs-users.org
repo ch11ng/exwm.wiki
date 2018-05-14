@@ -9,7 +9,7 @@
       ;; note double whitespace after the second backslash
       (push ?\s-\  exwm-input-prefix-keys) 
     #+end_src
-    then pressing `Cmd+Space` would be the equivalent of pressing `SPC` in "normal" mode
+    then pressing =Cmd+Space= would be the equivalent of pressing =SPC= in "normal" mode
 *** Simulation keys
     in order for "simulation keys" feature to work properly you may need to do the following:
     #+begin_src emacs-lisp
