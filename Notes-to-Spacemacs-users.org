@@ -6,7 +6,8 @@
     However, it's probably would be more convenient to set =dotspacemacs-emacs-leader-key= to be "s-SPC"
     and then instead of the snippet above, do this:
     #+begin_src emacs-lisp
-      (push ?\s-\  exwm-input-prefix-keys) ;; note double whitespace after the second backslash
+      ;; note double whitespace after the second backslash
+      (push ?\s-\  exwm-input-prefix-keys) 
     #+end_src
 *** Simulation keys
     in order for "simulation keys" feature to work properly you may need to do the following:
