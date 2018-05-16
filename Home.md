@@ -837,6 +837,7 @@ modifications of the wiki pages here.
 functions for browsing and switching to EXWM buffers.
 * [GPastel](https://melpa.org/#/gpastel): The Emacs package gpastel makes sure that every copied text in [GPaste](https://github.com/Keruspe/GPaste/) is also in the Emacs kill-ring. When using EXWM (the Emacs X Window Manager), gpastel makes it possible for the user to use the kill-ring from external applications.
 * [Desktop-environment](https://melpa.org/#/desktop-environment): This package lets you control your computer with standard keys. For example, `<XF86MonBrightnessUp>` raises brightness, `<XF86AudioRaiseVolume>` raises volume, `<print>` takes screenshots and `s-l` locks your screen.
+* [Edit EXWM](https://github.com/agzam/exwm-edit) allows you to edit things in a separate Emacs buffer
 
 
 ### Changelog
