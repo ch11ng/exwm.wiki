@@ -10,7 +10,7 @@ Please consider helping improve this document.
 applications without desktop environments / session managers.
 However it's possible to substitute the window managers of certain desktop
 environments (e.g. LXDE) with EXWM.
-Most contents in this document still apply there.
+Most contents in this document still apply there, but have a look at the section on [logging out with LXDE.](https://github.com/ch11ng/exwm/wiki#logging-out-with-lxde)
 
 **Note**: As of 0.17 EXWM provides a Customize interface and most configuration
 options discussed here are also available there.
