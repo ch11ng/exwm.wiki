@@ -705,15 +705,48 @@ to your `.emacs`.
 
 #### Desktop-save-mode does not save on exit
 <!-- ...................................................................... -->
-
 This depends on how you fire up Emacs (e.g. as a daemon).
 `C-x C-c` is bound to `save-buffers-kill-terminal`, which will exit the client
 but not the daemon.  The latter might be force-killed before it has time to run
 through all the hooks in `kill-emacs-hook` (`desktop-kill` among others).
 
 A simple fix is to call `save-buffers-kill-emacs` instead:
+```elisp
+(global-set-key (kbd "C-x C-c") 'save-buffers-kill-emacs)
+```
 
-	(global-set-key (kbd "C-x C-c") 'save-buffers-kill-emacs)
+#### Logging out with LXDE
+<!-- ...................................................................... -->
+The standard way to close emacs is with `C-x C-c` (`save-buffers-kill-terminal`). When running `exwm` with LXDE however, this does not work since closing emacs does not (AFAIK) allow to close LXDE cleanly. Running `lxsession-logout` on the other hand does not give emacs time to cleanly close.
+
+[The Arch Linux wiki](https://wiki.archlinux.org/index.php/EXWM#Embedding_within_LXDE) suggests to use this function to logout:
+```elisp
+(defun exwm-logout ()
+  (interactive)
+  (recentf-save-list)
+  (save-some-buffers)
+  (start-process-shell-command "logout" nil "lxsession-logout"))
+```
+
+But:
+
+##### Bookmarks not saved on exit
+<!-- ...................................................................... -->
+Emacs also runs a number of functions attached to `kill-emacs-hook` and, by default, it also saves bookmarks on exit. It is unknown to me whether the Arch Linux wiki function (see above) runs the `kill-emacs-hook`s, but it does not save the bookmarks. Adding `(bookmark-save)` to that function should, in theory, solve this problem. But in my case, it does not, probably because the logout process kicks in too quickly and does not give emacs enough time to perform that command. This makes me question whether the other commands always have time to complete...
+
+A way around this is to run the function:
+```elisp
+(defun exwm-logout ()
+  (interactive)
+  (bookmark-save)
+  (recentf-save-list)
+  (save-some-buffers))
+```
+(add anything else you want to it) **and then** logging out by calling `lxsession-logout` (by binding it to a 2nd function in emacs or by any other way you usually run programs in LXDE). This 2 step process assures that emacs has time to complete all functions properly.
+
+If the only problem is with bookmarks, another option is to simply save bookmarks with `M-x bookmark-save` or to customize the variable `bookmark-save-flag` and use the Arch Linux wiki function. I personally remain worried that some of the commands may not always successfully complete before log-out and prefer the 2 steps method.
+
+**Note:** I have not tried playing with `exwm-exit-hook` and do not know whether adding `bookmark-save` to it would work or whether the LXDE logout process would still interfere with the command being properly executed.
 
 ### Public interfaces
 <!-- ...................................................................... -->
