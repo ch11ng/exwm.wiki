@@ -744,7 +744,7 @@ A way around this is to run the function:
 ```
 (add anything else you want to it) **and then** logging out by calling `lxsession-logout` (by binding it to a 2nd function in emacs or by any other way you usually run programs in LXDE). This 2 step process assures that emacs has time to complete all commands properly.
 
-If the only problem is with bookmarks, another option is to simply save bookmarks with `M-x bookmark-save` or to customize the variable `bookmark-save-flag` and use the Arch Linux wiki function. I personally remain worried that some of the commands may not always successfully complete before log-out and prefer the 2 steps method.
+If the only problem is with bookmarks, another option is to simply save bookmarks with `M-x bookmark-save` or to customize the variable `bookmark-save-flag` and use the Arch Linux wiki function. I personally remain worried that some of the commands may not always successfully complete before logout and prefer the 2 steps method.
 
 **Note:** I have not tried playing with `exwm-exit-hook` and do not know whether adding `bookmark-save` to it would work or whether the LXDE logout process would still interfere with the command being properly executed.
 
