@@ -362,7 +362,7 @@ and the positions of two workspaces can be interchanged with
 <!-- ...................................................................... -->
 An X window can be moved to another workspace with <kbd>C-c C-m</kbd>,
 or `exwm-workspace-move-window`.
-An X window on another workspace can be bring to the current one with
+An X window on another workspace can be brought to the current one with
 `exwm-workspace-switch-to-buffer`.
 
 **Note**: EXWM only shows X windows belonging to the current workspace by
