@@ -832,6 +832,7 @@ Please refer to their documentations for more details.
 * `exwm-workspace-minibuffer-position`
 * `exwm-workspace-display-echo-area-timeout`
 * `exwm-workspace-switch-create-limit`
+* `exwm-workspace-warp-cursor`
 
 #### List of global variables (other than user options)
 * `exwm-debug-on` (should be set before loading EXWM)
@@ -876,6 +877,19 @@ functions for browsing and switching to EXWM buffers.
 ### Changelog
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
+
+#### 0.19
+<!-- ...................................................................... -->
+
+What's new:
+* Allow specifying the initial workspace for each application
+* Automatically warp cursor after switching workspace (`exwm-workspace-warp-cursor`)
+
+Major fixes:
+* Local simulation keys inaccessible
+* line-mode incompatible with Xorg server 1.20
+* Full screen X windows hidden after switching buffer
+* X windows not properly rendered after resizing
 
 #### 0.18
 <!-- ...................................................................... -->
