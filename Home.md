@@ -9,7 +9,7 @@ Please consider helping improve this document.
 **Note**: Tiling window managers like EXWM are usually configured as standalone
 applications without desktop environments / session managers.
 However it's possible to substitute the window managers of certain desktop
-environments (e.g. LXDE) with EXWM.
+environments (e.g. LXDE) with EXWM, or even with recent Gnome (e.g. [exwm-gnome-flashback](https://github.com/WJCFerguson/exwm-gnome-flashback)).
 Most contents in this document still apply there, but have a look at the section on [logging out with LXDE.](https://github.com/ch11ng/exwm/wiki#logging-out-with-lxde)
 
 **Note**: As of 0.17 EXWM provides a Customize interface and most configuration
