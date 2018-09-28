@@ -430,7 +430,7 @@ screen after disconnection), here is an example that can be added to
 `exwm-randr-screen-change-hook`:
 
 ```elisp
-(defun ambrevar/change-screen-hook ()
+(defun exwm-change-screen-hook ()
   (let ((xrandr-output-regexp "\n\\([^ ]+\\) connected ")
         default-output)
     (with-temp-buffer
