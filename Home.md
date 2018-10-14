@@ -514,22 +514,24 @@ You can also restart EXWM in place with `exwm-restart`.
 1. Make sure you are using the most updated code (including XELB).
 2. Check the [issues tracker](https://github.com/ch11ng/exwm/issues) to see
    whether this has been reported/fixed.
-3. If not, try to reproduce it use a source (rather than byte-compiled)
-   installation with the following code in your `.emacs` (add it before loading
-   XELB/EXWM; comment out the second line if this bug makes Emacs frozen, then
-   use <kbd>C-g</kbd> to quit):
+3. Insert the following snippet into your `.emacs` (comment out the second line
+   if this bug makes Emacs frozen, then use <kbd>C-g</kbd> to quit):
 
    ```elisp
    (setq debug-on-error t)
    ;; (setq debug-on-quit t)
    (setq edebug-all-forms t)
-   (setq exwm-debug-on t)
    ```
 
-4. Open an issue with a descriptive title, the *bug* label selected, and the
+4. Turn on `exwm-debug` minor mode and try to reproduce it.
+   The result would be in the `*XELB-DEBUG*` buffer.
+   You can use <kbd>C-c C-d C-t</kbd> to toggle debugging,
+   <kbd>C-c C-d C-m</kbd> to clear the entire log and
+   <kbd>C-c C-d C-m</kbd> to add a mark (^L) for the current log position.
+5. Open an issue with a descriptive title, the *bug* label selected, and the
    following contents:
    * A detailed description of the problem, perhaps with contents from
-   `*Backtrace*` and `*Messages*` buffers
+   `*Backtrace*` and `*XELB-DEBUG*` buffers
    * Minimal steps to reproduce it
    * The possible cause of the problem (like some special configuration)
    * Emacs version, architecture, UI toolkit and system info
@@ -842,7 +844,6 @@ Please refer to their documentations for more details.
 * `exwm-workspace-warp-cursor`
 
 #### List of global variables (other than user options)
-* `exwm-debug-on` (should be set before loading EXWM)
 * `exwm-mode-map`
 * `exwm-workspace-current-index`
 
@@ -884,6 +885,16 @@ functions for browsing and switching to EXWM buffers.
 ### Changelog
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
+
+#### 0.20
+<!-- ...................................................................... -->
+What's new:
+* Support making binding for button events.
+* New `exwm-debug` minor mode for debugging.
+
+Major fixes:
+* X windows occasionally rendered on wrong workspaces.
+* X windows on active workspaces occasionally not rendered.
 
 #### 0.19
 <!-- ...................................................................... -->
