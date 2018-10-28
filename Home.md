@@ -757,6 +757,10 @@ If the only problem is with bookmarks, another option is to simply save bookmark
 
 **Note:** I have not tried playing with `exwm-exit-hook` and do not know whether adding `bookmark-save` to it would work or whether the LXDE logout process would still interfere with the command being properly executed.
 
+#### Issues caused by using `--with-x-toolkit=athena` and `xcape`
+
+It has been reported that remapping keys with `xcape` does not work correctly when using Emac's `--with-x-toolkit=athena` toolkit.  This can be solved by using other toolkit when building Emacs, for example `--with-x-toolkit=no` or `--with-x-toolkit=gtk`.
+
 ### Public interfaces
 <!-- ...................................................................... -->
 This section contains lists of public interfaces that you might find useful
