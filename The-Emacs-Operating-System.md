@@ -5,5 +5,3 @@ https://github.com/akermu/emacs-libvterm/
 https://github.com/tumashu/pyim
 3. Office:
 https://github.com/kjambunathan/org-mode-ox-odt
-4. GUI framework:
-https://github.com/manateelazycat/emacs-application-framework
