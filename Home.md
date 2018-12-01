@@ -795,6 +795,7 @@ Please refer to their documentations for more details.
 * `exwm-layout-toggle-mode-line`
 * `exwm-layout-unset-fullscreen`
 * `exwm-randr-enable`
+* `exwm-randr-refresh`
 * `exwm-reset`
 * `exwm-restart`
 * `exwm-systemtray-enable`
@@ -834,7 +835,7 @@ Please refer to their documentations for more details.
 * `exwm-manage-ping-timeout`
 * `exwm-randr-refresh-hook`
 * `exwm-randr-screen-change-hook`
-* `exwm-randr-workspace-output-plist`
+* `exwm-randr-workspace-monitor-plist`
 * `exwm-systemtray-height`
 * `exwm-systemtray-icon-gap`
 * `exwm-workspace-switch-hook`
@@ -889,6 +890,20 @@ functions for browsing and switching to EXWM buffers.
 ### Changelog
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
+
+#### 0.21
+<!-- ...................................................................... -->
+What's new:
+* Support for RandR 1.5 'monitor'.
+* New `exwm-randr-refresh` public interface.
+* EXWM now automatically adjusts to screen changes initiated by external tools.
+* Support for 'managed' per-application configuration to allow users to specify whether to manage an X window.
+
+Major fixes:
+* Start with a single workspace may fail.
+* Keyboard grab state not restored after entering/exiting full screen mode.
+* Floating X windows may be incorrectly stacked below tiling ones.
+* Performance degradation after triggering a global keybinding.
 
 #### 0.20
 <!-- ...................................................................... -->
