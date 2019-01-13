@@ -565,8 +565,8 @@ Here are some workarounds:
                 (exwm-input-set-local-simulation-keys '(([?\C-c ?\C-c] . ?\C-c))))))
   ```
 
-  **Note**: This approach does not work with Emacs 25/26 due to a bug of Emacs
-  which is fixed in Emacs 27.
+  **Note**: This approach does not work with Emacs 25 due to a bug of Emacs
+  which is fixed in Emacs 26.2.
 
   **Note**: See also [Simulation keys](#simulation-keys) for the note on XTerm.
 
