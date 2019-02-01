@@ -542,6 +542,14 @@ You can also restart EXWM in place with `exwm-restart`.
 XELB/EXWM are efficient enough to handle most X11 transactions.
 They also run concurrently.
 
+#### How to send `keyboard-quit` (`C-g`) when the input is stuck?
+<!-- ...................................................................... -->
+You can switch to a TTY and send the signal specified in `debug-on-event` (defaults to SIGUSR2) to the emacs process.  For instance:
+
+    pkill -USR2  emacs-26.1
+
+Make sure not to kill emacsclient if you run it.
+
 #### How to send <kbd>C-c</kbd> to \*Term\*?
 <!-- ...................................................................... -->
 <kbd>C-c</kbd> is frequently used in terminal emulators, but since it's by
