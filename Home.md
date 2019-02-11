@@ -546,7 +546,7 @@ They also run concurrently.
 <!-- ...................................................................... -->
 You can switch to a TTY and send the signal specified in `debug-on-event` (defaults to SIGUSR2) to the emacs process.  For instance:
 
-    pkill -USR2  emacs-26.1
+    pkill -USR2  emacs
 
 Make sure not to kill emacsclient if you run it.
 
@@ -819,6 +819,7 @@ Please refer to their documentations for more details.
 * `exwm-workspace-switch-create`
 * `exwm-workspace-switch-to-buffer`
 * `exwm-workspace-toggle-minibuffer`
+* `exwm-xim-enable`
 
 #### List of user options
 * `exwm-init-hook`
@@ -836,6 +837,7 @@ Please refer to their documentations for more details.
 * `exwm-input-resize-event`
 * `exwm-input-line-mode-passthrough`
 * `exwm-input-simulation-keys`
+* `exwm-layout-auto-iconify`
 * `exwm-layout-show-all-buffers`
 * `exwm-manage-finish-hook`
 * `exwm-manage-configurations`
@@ -898,6 +900,19 @@ functions for browsing and switching to EXWM buffers.
 ### Changelog
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
+
+#### 0.22
+<!-- ...................................................................... -->
+
+What's new:
+
+* New `exwm-xim` module for using Emacs builtin input methods in X windows.
+* Keep auto-hide echo area displayed when no input is received.
+
+Major fixes:
+
+* User customized options overridden by `exwm-config-default`.
+* X windows started before EXWM lose input focus.
 
 #### 0.21
 <!-- ...................................................................... -->
