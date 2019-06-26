@@ -14,7 +14,7 @@ The following instructions assume a `bash` shell.
 
    > NOTE: Please, report whether other package managers (MacPorts, Fink, ...) distribute the X11 version of Emacs.
 
-   Using different versions of Emacs can lead to issues with byte-compiled code; make sure to check out the branch corresponding to other installed Emacsen.  In the instructions below, we assume Emacs 25 is already installed on the machine, therefore select the `emacs-25` branch.
+   Using different versions of Emacs can lead to issues with byte-compiled code; make sure to check out the branch corresponding to other installed Emacsen.  In the instructions below, we assume Emacs 26 is already installed on the machine, therefore select the `emacs-26` branch.
 
    Note as well that Xft fonts look blurry on Retina displays (see https://bugs.freedesktop.org/show_bug.cgi?id=92777 for details).  This can be worked-around by avoiding the use of Xft fonts within Emacs.  The instructions below check whether the system has a Retina display and compile Emacs without Xft support if that is the case.
 
@@ -23,14 +23,13 @@ The following instructions assume a `bash` shell.
    At last, note that the documentation is not built and GIF support is disabled in the script below.  Would you want to enable them, simply delete the `--without-makeinfo` and `--without-gif` arguments.
 
    ```bash
-   $ git clone --branch emacs-25 git://git.sv.gnu.org/emacs.git /opt/src/emacs-x11
+   $ git clone --branch emacs-26 'git://git.sv.gnu.org/emacs.git /opt/src/emacs-x11'
    $ cd /opt/src/emacs-x11
    $ sh autogen.sh
    $ mkdir build
    $ cd build
-   $ HAS_RETINA="$(system_profiler SPDisplaysDataType | grep -q Retina && echo yes)"
-   $ WITH_XFT=$(test "yes" = "$HAS_RETINA" && echo "no" || echo "yes")
-   $ ../configure --prefix="/opt/emacs-x11" --without-ns --with-x --with-x-toolkit=lucid --with-xft="$WITH_XFT" --without-makeinfo --with-gif=no --enable-symbols PKG_CONFIG_PATH=/opt/X11/lib/pkgconfig/
+   $ system_profiler SPDisplaysDataType | grep -q Retina && WITH_XFT='no' || WITH_XFT='yes'
+   $ ../configure --prefix='/opt/emacs-x11' --without-ns --with-x --with-x-toolkit='lucid' --with-xft="$WITH_XFT" --without-makeinfo --with-gif='no' --enable-symbols PKG_CONFIG_PATH='/opt/X11/lib/pkgconfig/'
    ```
 
 3. In order to substitute the default XQuartz window manager (named `quartz-wm`) with EXWM, a file named `$HOME/.xinitrd.d/NN-xxx.sh` must be created which launches our X11 Emacs as its last action.  This will prevent `quartz-wm` from starting.
@@ -38,14 +37,18 @@ The following instructions assume a `bash` shell.
    ```bash
    $ mkdir "$HOME/.xinitrc.d"
    $ cat <<EOF >"$HOME/.xinitrc.d/99-exwm.sh"
-   /opt/emacs-x11/bin/emacs --eval "(add-hook 'after-init-hook #'exwm-enable)"
+   exec /opt/emacs-x11/bin/emacs --eval "(add-hook 'after-init-hook #'exwm-enable)"
    EOF
    $ chmod +x "$HOME/.xinitrc.d/99-exwm.sh"
    ```
 
    The `--eval` above makes sure EXWM is enabled when launching Emacs.  Can be removed if EXWM is started from your configuration.
 
-4. By default, XQuartz maps both <kbd>option</kbd> keys to <kbd>Mode_Switch</kbd> (which composes characters), and knows nothing about <kbd>Super</kbd>.  This behaviour can be changed by editing `$HOME/.Xmodmap`.  The following example configures the left <kbd>option</kbd> to be interpreted as <kbd>Super</kbd>, and leaves the right <kbd>option</kbd> to its default of composing characters.
+## Optional configuration
+
+### Character composition
+
+By default, XQuartz maps both <kbd>option</kbd> keys to <kbd>Mode_Switch</kbd> (which composes characters), and knows nothing about <kbd>Super</kbd>.  This behaviour can be changed by editing `$HOME/.Xmodmap`.  The following example configures the left <kbd>option</kbd> to be interpreted as <kbd>Super</kbd>, and leaves the right <kbd>option</kbd> to its default of composing characters.
 
    ```bash
    $ cat <<EOF >"$HOME/.Xmodmap"
