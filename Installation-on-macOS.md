@@ -57,3 +57,13 @@ By default, XQuartz maps both <kbd>option</kbd> keys to <kbd>Mode_Switch</kbd> (
    add mod1 = Super_L
    EOF
    ```
+
+### Disable startup program
+
+XQuartz defaults to launching XTerm at startup.   This behaviour can be disabled by issuing the following command:
+
+```bash
+defaults write org.macosforge.xquartz.X11 app_to_run /usr/bin/true
+```
+
+Visit the following link for more details: https://apple.stackexchange.com/questions/53734/how-do-i-prevent-x11-opening-an-xterm-when-it-starts.
