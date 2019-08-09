@@ -14,6 +14,7 @@
   + [Workspace](../wiki#workspace)
     - [X window handling among workspaces](../wiki#x-window-handling-among-workspaces)
     - [Autohide minibuffer & echo area](../wiki#autohide-minibuffer--echo-area)
+    - [Emacs Frame & Workspaces](../wiki/EXWM-User-Guide#emacs-frame--workspaces)
   + [(Optional) RandR (multi-screen)](../wiki#randr-multi-screen)
   + [(Optional) Compositing manager](../wiki#compositing-manager)
   + [(Optional) System tray](../wiki#system-tray)
