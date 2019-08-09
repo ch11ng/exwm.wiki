@@ -401,7 +401,7 @@ attach the autohide minibuffer & echo area.
 
 ### Emacs Frame & Workspaces
 
-EXWM creates a new workspace for every new Emacs Frame. [Otherwise Emacs will hang](https://github.com/ch11ng/exwm/issues/560#issuecomment-478331677))
+EXWM creates a new workspace for every new Emacs Frame. Otherwise, [Emacs will hang](https://github.com/ch11ng/exwm/issues/560#issuecomment-478331677).
 
 ## RandR (multi-screen)
 <!-- ...................................................................... -->
