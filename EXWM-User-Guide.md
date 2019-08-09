@@ -706,18 +706,30 @@ This is probably an unwanted behavior and can be disabled by adding
 to your `.emacs`.
 
 
-#### An issue with `ediff-mode` in magit
+#### An issue with `ediff`
 <!-- ...................................................................... -->
-When in magit, when pressing 'e' to open ediff mode for the selected hunk, magit seems to create a new frame, but instead of showing something, the screen goes black.
-From EXWM point of view a new workspace has been created, but it is non-trivial to go back to the original workspace, because the minibuffer etc. are all missing.
 
-This is can be worked around by adding
+`ediff` on graphical displays creates new frames.  EXWM opens any new frame in workspace of it's own.  As a result, you will see that the window displaying your source files are on one workspace and the `*"*Ediff Control Panel"*` is on a new workspace.  You will also notice that the `*Ediff Control Panel*` is not filled. 
+
+You can workaround this issue by two means
+
+1. Customize `ediff` to open the `*Ediff Control Panel*` in a new window instead of a new frame.
 
 ```elisp
 (setq ediff-window-setup-function 'ediff-setup-windows-plain)
 ```
 
-to your `.emacs`.
+2. Modify 
+
+```elisp
+(with-eval-after-load 'ediff-wind
+  (setq ediff-control-frame-parameters
+	(cons '(unsplittable . t) ediff-control-frame-parameters)))
+```
+
+Use option (2) if you prefer your  `*Ediff Control Panel*` as a floating frame, rather than as an Emacs window.
+
+(cf. https://github.com/ch11ng/exwm/issues/606)
 
 
 #### Desktop-save-mode does not save on exit
