@@ -399,6 +399,10 @@ For example, if `exwm-workspace-minibuffer-position` is set to `'bottom`, then
 there shouldn't be any dock/panel at the bottom of the screen if you want to
 attach the autohide minibuffer & echo area.
 
+### Emacs Frame & Workspaces
+
+EXWM creates a new workspace for every new Emacs Frame. [Otherwise Emacs will hang](https://github.com/ch11ng/exwm/issues/560#issuecomment-478331677))
+
 ## RandR (multi-screen)
 <!-- ...................................................................... -->
 The RandR support is optional and disabled by default.
