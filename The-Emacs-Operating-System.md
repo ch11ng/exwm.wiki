@@ -7,3 +7,8 @@ https://github.com/tumashu/pyim
 https://github.com/kjambunathan/org-mode-ox-odt
 4. GUI framework:
 https://github.com/manateelazycat/emacs-application-framework
+5. Tray
+http://www.emacswiki.org/emacs/download/awesome-tray.el
+6. Key remapper
+https://github.com/kozikow/keyremaplinux
+https://github.com/snyball/Hawck
