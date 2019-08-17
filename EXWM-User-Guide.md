@@ -782,8 +782,18 @@ If the only problem is with bookmarks, another option is to simply save bookmark
 **Note:** I have not tried playing with `exwm-exit-hook` and do not know whether adding `bookmark-save` to it would work or whether the LXDE logout process would still interfere with the command being properly executed.
 
 #### Issues caused by using `--with-x-toolkit=athena` and `xcape`
+<!-- ...................................................................... -->
 
 It has been reported that remapping keys with `xcape` does not work correctly when using Emac's `--with-x-toolkit=athena` toolkit.  This can be solved by using other toolkit when building Emacs, for example `--with-x-toolkit=no` or `--with-x-toolkit=gtk`.
+
+#### Issues with Xmodmap
+<!-- ...................................................................... -->
+It's found that there will be a long delay in response if Xmodmap is used in chaning keyboard mapping. Because Xmodmap is inefficient in handling a file with too many lines. It's built around Xlib and would make an individual call to XChangeKeyboardMapping (which is synchronous) for each effective line beginning with keycode. This may not be noticeable for the C implementation but really a challenge for XELB. 
+
+In addition, Xmodmap and xcape mentioned above won't work in the console and neither in a virtual machine guest (vmware).
+Two better alternatives will be
+https://github.com/kozikow/keyremaplinux
+https://github.com/snyball/Hawck
 
 ### Public interfaces
 <!-- ...................................................................... -->
