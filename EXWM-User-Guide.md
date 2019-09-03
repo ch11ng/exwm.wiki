@@ -795,6 +795,14 @@ Two better alternatives (works every where, no need to specify hardware ids) wil
 https://github.com/kozikow/keyremaplinux
 https://github.com/snyball/Hawck
 
+#### Android Emulator window is flickering in tiling mode
+Android Emulator is wrongfully detected to be able to work in tiling mode.
+Select it's window and press <kbd>C-c C-t C-f</kbd> to enable floating mode. You can force it to be  created in floating mode with the following configuration:
+```
+(setq exwm-manage-configurations '(((string-match-p "^ ?Android Emulator -" exwm-title)
+                                    floating t)))
+```
+
 ### Public interfaces
 <!-- ...................................................................... -->
 This section contains lists of public interfaces that you might find useful
