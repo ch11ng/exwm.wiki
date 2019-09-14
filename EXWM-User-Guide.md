@@ -813,7 +813,10 @@ Please refer to their documentations for more details.
 * `exwm-config-default`
 * `exwm-config-ido`
 * `exwm-config-misc`
+* `exwm-debug-log-time`
+* `exwm-debug-log-uptime`
 * `exwm-enable`
+* `exwm-exit`
 * `exwm-floating-hide`
 * `exwm-floating-move`
 * `exwm-floating-toggle-floating`
@@ -823,7 +826,8 @@ Please refer to their documentations for more details.
 * `exwm-input-send-next-key`
 * `exwm-input-send-simulation-key`
 * `exwm-input-set-key`
-* `exwm-input-set-local-simulation-keys`
+* `exwm-input-set-simulation-key`
+* `exwm-input-set-local-simulation-keys` *(deprecated)*
 * `exwm-input-set-simulation-keys`
 * `exwm-input-toggle-keyboard`
 * `exwm-layout-enlarge-window`
@@ -861,6 +865,7 @@ Please refer to their documentations for more details.
 * `exwm-update-class-hook`
 * `exwm-update-title-hook`
 * `exwm-blocking-subrs`
+* `exwm-debug-log-time-function`
 * `exwm-floating-setup-hook`
 * `exwm-floating-exit-hook`
 * `exwm-floating-border-color`
@@ -880,6 +885,7 @@ Please refer to their documentations for more details.
 * `exwm-randr-refresh-hook`
 * `exwm-randr-screen-change-hook`
 * `exwm-randr-workspace-monitor-plist`
+* `exwm-replace`
 * `exwm-systemtray-height`
 * `exwm-systemtray-icon-gap`
 * `exwm-workspace-switch-hook`
@@ -934,6 +940,25 @@ functions for browsing and switching to EXWM buffers.
 ### Changelog
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
+
+#### 0.23
+<!-- ...................................................................... -->
+
+What's new:
+
+* The RandR module now supports monitor mirroring.
+* Various user options improved.
+
+Major fixes:
+
+* XIM module drops keys.
+* The new hook `after-focus-change-function` not triggered.
+* For key combinations corresponding to a same Emacs event,
+  only one of them is likely to work.
+* Systemtray / floating X windows are positioned incorrectly
+  with menu-bar/tool-bar enabled.
+* Impossible to answer questions from Emacs in char-mode.
+* False positive 'application not responding' alerts.
 
 #### 0.22
 <!-- ...................................................................... -->
