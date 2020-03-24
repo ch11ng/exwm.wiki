@@ -52,7 +52,7 @@ in the configuration of EXWM.
 ;; + For applications with multiple windows (e.g. GIMP), the class names of
 ;    all windows are probably the same.  Using window titles for them makes
 ;;   more sense.
-;; In the following example, we use class names for all windows expect for
+;; In the following example, we use class names for all windows except for
 ;; Java applications and GIMP.
 (add-hook 'exwm-update-class-hook
           (lambda ()
