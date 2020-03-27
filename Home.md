@@ -803,6 +803,97 @@ Select it's window and press <kbd>C-c C-t C-f</kbd> to enable floating mode. You
                                     floating t)))
 ```
 
+#### Issues with screen tearing
+If you encounter issues with screen tearing, one possible way to deal with this is to install a compositor like [compton](https://github.com/chjj/compton) or [picom](https://github.com/yshui/picom). There are a couple of [configuration values](https://wiki.archlinux.org/index.php/Picom#Fullscreen_tearing) you can set in order to try to mitigate it.
+
+##### Adding ForceFullCompositionPipeline for nvidia users
+If you have an nvidia graphics card and adding and configurating a compositor did not help with screen tearing, you may be able to turn on `ForceFullcompositionPipeline` to deal with it. The parameters we need to add are setup-specific. In general, there are three things you need:
+
+1. The amount of monitors you use
+2. The identifier of each monitor
+3. The offset of each monitor
+
+You can find out all of that running the `xrandr` command:
+
+```
+Screen 0: minimum 8 x 8, current 5120 x 1440, maximum 32767 x 32767
+DP-0.8 connected primary 2560x1440+0+0 (normal left inverted right x axis y axis) 553mm x 311mm
+^^^^^^ Identifier                 ^^^^ Offset
+   2560x1440     59.95*+
+   2048x1080     60.00    24.00  
+   1920x1080     60.00    59.94    50.00  
+   1600x1200     60.00  
+   1280x1024     75.02    60.02  
+   1280x720      60.00    59.94    50.00  
+   1152x864      75.00  
+   1024x768      75.03    60.00  
+   800x600       75.00    60.32  
+   720x576       50.00  
+   720x480       59.94  
+   640x480       75.00    59.94    59.93  
+DP-0.1.8 connected 2560x1440+2560+0 (normal left inverted right x axis y axis) 553mm x 311mm
+^^^^^^^^ Identifier         ^^^^^^^ Offset
+   2560x1440     59.95*+
+   2048x1080     60.00    24.00  
+   1920x1080     60.00    59.94    50.00  
+   1600x1200     60.00  
+   1280x1024     75.02    60.02  
+   1280x720      60.00    59.94    50.00  
+   1152x864      75.00  
+   1024x768      75.03    60.00  
+   800x600       75.00    60.32  
+   720x576       50.00  
+   720x480       59.94  
+   640x480       75.00    59.94    59.93  
+DVI-D-0 disconnected (normal left inverted right x axis y axis)
+HDMI-0 disconnected (normal left inverted right x axis y axis)
+DP-0 disconnected (normal left inverted right x axis y axis)
+DP-1 disconnected (normal left inverted right x axis y axis)
+HDMI-1 disconnected (normal left inverted right x axis y axis)
+```
+
+I have two monitors connected. The identifiers and offset are marked in the snippet above. In my case, that means:
+1. monitor: `DP-0.8`, offset: `+0+0`
+2. monitor: `DP-0.1.8`, offset: `+2560+0`
+
+That's all the information you need. Open your X11 config file, usually located at `/etc/X11/xorg.conf.d/20-nvidia.conf`. If you don't have one yet, simply create it. The name of the file does not matter as long as it is intuitive to you.
+
+Paste the following code into it:
+```
+Section "Device"
+        Identifier "Nvidia Card"
+        Driver "nvidia"
+        VendorName "NVIDIA Corporation"
+        Option "NoLogo" "True"
+        Option "TripleBuffer" "True"
+EndSection
+```
+Now we need to the the option `MetaModes` below the `TripleBuffer` option. It takes the following shape:
+
+```
+Option "MetaModes" "<id of monitor 1>: nvidia-auto-select <offset of monitor 1> { ForceFullCompositionPipeline = On }"
+```
+
+You can add multiple monitors by simply concatenating with a `,`. In my case that would be:
+```
+Option "MetaModes" "DP-0.8: nvidia-auto-select +0+0 { ForceFullCompositionPipeline = On },
+                    DP-0.1.8: nvidia-auto-select +2560+0 { ForceFullCompositionPipeline = On }"
+```
+The whole config file should now look similar to this:
+```
+Section "Device"
+        Identifier "Nvidia Card"
+        Driver "nvidia"
+        VendorName "NVIDIA Corporation"
+        Option "NoLogo" "True"
+        Option "TripleBuffer" "True"
+        Option "MetaModes" "DP-0.8: nvidia-auto-select +0+0 { ForceFullCompositionPipeline = On }, DP-0.1.8: 
+        nvidia-auto-select +2560+0 { ForceFullCompositionPipeline = On }"
+EndSection
+```
+You're done. Restart your PC for the changes to take effect.
+
+
 ### Public interfaces
 <!-- ...................................................................... -->
 This section contains lists of public interfaces that you might find useful
