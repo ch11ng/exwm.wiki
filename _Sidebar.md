@@ -26,7 +26,8 @@
     - [Contributing](../wiki#contributing)
     - [Third-party extensions](../wiki#third-party-extensions)
     - [Changelog](../wiki#changelog)
-* [[Installation on macOS]]
-* [[Notes to Spacemacs users]]
 * [[Configuration Example]]
 * [[Screenshots]]
+* [[Installation on macOS]]
+* [[Notes to Spacemacs users]]
+* [[XDG Specification]]
