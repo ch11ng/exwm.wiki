@@ -535,7 +535,7 @@ You can also restart EXWM in place with `exwm-restart`.
 5. Open an issue with a descriptive title, the *bug* label selected, and the
    following contents:
    * A detailed description of the problem, perhaps with contents from
-   `*Backtrace*` and `*XELB-DEBUG*` buffers
+   `*Backtrace*` and `*XELB-DEBUG*` buffers.  **Remember to redact the contents of both buffers before posting, as they might contain private information (e.g., in window or buffer names).**
    * Minimal steps to reproduce it
    * The possible cause of the problem (like some special configuration)
    * Emacs version, architecture, UI toolkit and system info
