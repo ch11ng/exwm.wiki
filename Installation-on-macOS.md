@@ -10,20 +10,20 @@ The following instructions assume a `bash` shell.
 
 2. Install the X11 version of Emacs.
 
-   Emacs with X11 support is seldom packaged for macOS.  For example, the Homebrew package manager only distributes Emacs with Cocoa support.  In that case, Emacs can be build from source with X11 support.  
+   Emacs with X11 support is seldom packaged for macOS.  For example, the Homebrew package manager only distributes Emacs with Cocoa support.  In that case, Emacs can be built from source with X11 support.  
 
    > NOTE: Please, report whether other package managers (MacPorts, Fink, ...) distribute the X11 version of Emacs.
 
-   Using different versions of Emacs can lead to issues with byte-compiled code; make sure to check out the branch corresponding to other installed Emacsen.  In the instructions below, we assume Emacs 26 is already installed on the machine, therefore select the `emacs-26` branch.
+   Using different versions of Emacs can lead to issues with byte-compiled code; make sure to check out the tag corresponding to other installed Emacs version, if any.  In the instructions below, we assume Emacs 26 is already installed on the machine, therefore select the `emacs-26.3` tag.
 
    Note as well that Xft fonts look blurry on Retina displays (see https://bugs.freedesktop.org/show_bug.cgi?id=92777 for details).  This can be worked-around by avoiding the use of Xft fonts within Emacs.  The instructions below check whether the system has a Retina display and compile Emacs without Xft support if that is the case.
 
-   Difficulties finding Emacs with X11 support on macOS apply as well to Gtk with X11 support.  Were that the case, one may simply use the `lucid` backend (`--with-x-toolkit=lucid` in the installation script).
+   Difficulties finding Emacs with X11 support on macOS apply as well to Gtk with X11 support.  In that case use the `lucid` backend (`--with-x-toolkit=lucid` in the installation script).
 
-   At last, note that the documentation is not built and GIF support is disabled in the script below.  Would you want to enable them, simply delete the `--without-makeinfo` and `--without-gif` arguments.
+   At last, note that the documentation is not built and GIF support is disabled in the script below.  Would you want to enable them, please delete the `--without-makeinfo` and `--without-gif` arguments.
 
    ```bash
-   $ git clone --branch emacs-26 'git://git.sv.gnu.org/emacs.git /opt/src/emacs-x11'
+   $ git clone --branch emacs-26.3 'git://git.sv.gnu.org/emacs.git /opt/src/emacs-x11'
    $ cd /opt/src/emacs-x11
    $ sh autogen.sh
    $ mkdir build
