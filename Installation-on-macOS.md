@@ -46,6 +46,16 @@ The following instructions assume a `bash` shell.
 
 ## Optional configuration
 
+### Disable three button mouse emulation
+
+By default, XQuartz activates option "Emulate three button mouse", which hijacks <kbd>s-mouse-1</kbd> bindings (that is, left click while holding the <kbd>Option</kbd> key).  This feature conflicts with EXWM's bindings for moving floating windows.
+
+In order to disable this feature, open the XQuartz Preferences dialog by pressing the _XQuartz_ button in the menubar and choose _Preferences_; then find the _Input_ tab and disable the _Emulate three button mouse_ option.  Alternatively, run the following command:
+
+```bash
+defaults write org.macosforge.xquartz.X11 enable_fake_buttons 0
+```
+
 ### Character composition
 
 By default, XQuartz maps both <kbd>option</kbd> keys to <kbd>Mode_Switch</kbd> (which composes characters), and knows nothing about <kbd>Super</kbd>.  This behaviour can be changed by editing `$HOME/.Xmodmap`.  The following example configures the left <kbd>option</kbd> to be interpreted as <kbd>Super</kbd>, and leaves the right <kbd>option</kbd> to its default of composing characters.
