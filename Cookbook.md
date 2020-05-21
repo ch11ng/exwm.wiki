@@ -1,1 +1,0 @@
-This page collects useful configuration snippets.
