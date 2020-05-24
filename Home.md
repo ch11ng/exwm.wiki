@@ -1034,6 +1034,20 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### 0.24
+<!-- ...................................................................... -->
+
+What's new:
+
+* Support accessing keymaps in char-mode (`exwm-input-invoke-factory`).
+* Support customizing systemtray background color (`exwm-systemtray-background-color`).
+* New hook run when input mode changes (`exwm-input-input-mode-change-hook`).
+
+Major fixes:
+
+* Various display issues with `menu-bar-mode`/`tool-bar-mode` on.
+* `winner-mode` not working properly on `exwm-mode` buffers.
+
 #### 0.23
 <!-- ...................................................................... -->
 
