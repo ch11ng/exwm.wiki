@@ -901,7 +901,7 @@ when customizing EXWM.
 Please refer to their documentations for more details.
 
 #### List of commands/functions
-* `exwm-config-default`
+* `exwm-config-example`
 * `exwm-config-ido`
 * `exwm-config-misc`
 * `exwm-debug-log-time`
@@ -918,7 +918,6 @@ Please refer to their documentations for more details.
 * `exwm-input-send-simulation-key`
 * `exwm-input-set-key`
 * `exwm-input-set-simulation-key`
-* `exwm-input-set-local-simulation-keys` *(deprecated)*
 * `exwm-input-set-simulation-keys`
 * `exwm-input-toggle-keyboard`
 * `exwm-layout-enlarge-window`
@@ -951,42 +950,45 @@ Please refer to their documentations for more details.
 * `exwm-xim-enable`
 
 #### List of user options
-* `exwm-init-hook`
-* `exwm-exit-hook`
-* `exwm-update-class-hook`
-* `exwm-update-title-hook`
 * `exwm-blocking-subrs`
 * `exwm-debug-log-time-function`
-* `exwm-floating-setup-hook`
-* `exwm-floating-exit-hook`
+* `exwm-exit-hook`
 * `exwm-floating-border-color`
 * `exwm-floating-border-width`
+* `exwm-floating-exit-hook`
+* `exwm-floating-setup-hook`
+* `exwm-init-hook`
 * `exwm-input-global-keys`
-* `exwm-input-prefix-keys`
-* `exwm-input-move-event`
-* `exwm-input-resize-event`
+* `exwm-input-input-mode-change-hook`
 * `exwm-input-line-mode-passthrough`
+* `exwm-input-move-event`
+* `exwm-input-prefix-keys`
+* `exwm-input-pre-post-command-blacklist`
+* `exwm-input-resize-event`
 * `exwm-input-simulation-keys`
 * `exwm-layout-auto-iconify`
 * `exwm-layout-show-all-buffers`
-* `exwm-manage-finish-hook`
 * `exwm-manage-configurations`
+* `exwm-manage-finish-hook`
 * `exwm-manage-force-tiling`
 * `exwm-manage-ping-timeout`
 * `exwm-randr-refresh-hook`
 * `exwm-randr-screen-change-hook`
 * `exwm-randr-workspace-monitor-plist`
 * `exwm-replace`
+* `exwm-systemtray-background-color`
 * `exwm-systemtray-height`
 * `exwm-systemtray-icon-gap`
-* `exwm-workspace-switch-hook`
-* `exwm-workspace-list-change-hook`
-* `exwm-workspace-show-all-buffers`
-* `exwm-workspace-number`
-* `exwm-workspace-index-map`
-* `exwm-workspace-minibuffer-position`
+* `exwm-update-class-hook`
+* `exwm-update-title-hook`
 * `exwm-workspace-display-echo-area-timeout`
+* `exwm-workspace-index-map`
+* `exwm-workspace-list-change-hook`
+* `exwm-workspace-minibuffer-position`
+* `exwm-workspace-number`
+* `exwm-workspace-show-all-buffers`
 * `exwm-workspace-switch-create-limit`
+* `exwm-workspace-switch-hook`
 * `exwm-workspace-warp-cursor`
 
 #### List of global variables (other than user options)
