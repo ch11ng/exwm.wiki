@@ -532,7 +532,11 @@ You can also restart EXWM in place with `exwm-restart`.
    You can use <kbd>C-c C-d C-t</kbd> to toggle debugging,
    <kbd>C-c C-d C-m</kbd> to clear the entire log and
    <kbd>C-c C-d C-m</kbd> to add a mark (^L) for the current log position.
-5. Open an issue with a descriptive title, the *bug* label selected, and the
+5. Try reproducing the issue with a minimal configuration:
+   ```
+   emacs -Q --eval "(progn (package-initialize) (require 'exwm-config) (exwm-config-default))"
+   ```
+6. Open an issue with a descriptive title, the *bug* label selected, and the
    following contents:
    * A detailed description of the problem, perhaps with contents from
    `*Backtrace*` and `*XELB-DEBUG*` buffers.  **Remember to redact the contents of both buffers before posting, as they might contain private information (e.g., in window or buffer names).**
