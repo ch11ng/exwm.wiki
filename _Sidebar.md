@@ -28,6 +28,7 @@
     - [Changelog](../wiki#changelog)
 * [[Configuration Example]]
 * [[Screenshots]]
+* [[Cookbook]]
 * [[Installation on macOS]]
 * [[Notes to Spacemacs users]]
 * [[XDG Specification]]
