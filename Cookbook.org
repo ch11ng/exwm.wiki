@@ -11,3 +11,56 @@ Once you've got it set up, you can quickly open a file in Emacs from the command
 ** Potential issues
    
    - Running Emacs as a systemd service :: If you've got Emacs set up to run as a system service, then EXWM won't create a new server on startup, because a server is already running. This creates a problem where ~emacsclient~ can't find the server it's looking for and ends up either creating a new instance of Emacs or just not connecting. See [[https://github.com/ch11ng/exwm/issues/754][this issue]] for more information.
+
+* Changing XKB layout with EXWM
+You can use the same keybinding to change XKB layout in X11 windows and to `set-input-method` in emacs windows.
+
+```elisp
+(defvar exwm-input--numGroups 2)
+
+(defun exwm-input--current-group ()
+  (interactive)
+  (slot-value
+   (xcb:+request-unchecked+reply exwm--connection
+       (make-instance
+        'xcb:xkb:GetState
+        :deviceSpec xcb:xkb:ID:UseCoreKbd))
+   'group))
+
+(defun exwm-xkb-set-layout (num)
+  (interactive)
+  (xcb:+request-checked exwm--connection
+      (make-instance
+       'xcb:xkb:LatchLockState
+       :deviceSpec xcb:xkb:ID:UseCoreKbd
+       :affectModLocks 0
+       :modLocks 0
+       :lockGroup 1
+       :groupLock num
+       :affectModLatches 0
+       :latchGroup 0
+       :groupLatch 0))
+  (xcb:flush exwm--connection))
+
+(defun exwm-xkb-next-layout (&optional inc)
+  (interactive)
+  (exwm-xkb-set-layout
+   (mod (+ (or inc 1) (exwm-input--current-group))
+        exwm-input--numGroups)))
+
+(defun exwm-xkb-reset-layout ()
+  (interactive)
+  (exwm-xkb-set-layout 0))
+
+(add-hook 'exwm-init-hook
+  (setq exwm-input--numGroups
+        (slot-value
+         (xcb:+request-unchecked+reply exwm--connection
+             (make-instance
+              'xcb:xkb:GetControls
+              :deviceSpec xcb:xkb:ID:UseCoreKbd))
+         'numGroups)))
+
+(define-key exwm-mode-map
+  (kbd "C-\\") #'exwm-xkb-next-layout)
+```
