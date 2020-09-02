@@ -13,3 +13,4 @@ https://github.com/kiennq/emacs-mini-modeline
 https://github.com/mooz/xkeysnail
 https://github.com/kozikow/keyremaplinux
 https://github.com/snyball/Hawck
+https://github.com/david-janssen/kmonad
