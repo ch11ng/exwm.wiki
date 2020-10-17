@@ -64,3 +64,32 @@ You can use the same keybinding to change XKB layout in X11 windows and to `set-
 (define-key exwm-mode-map
   (kbd "C-\\") #'exwm-xkb-next-layout)
 ```
+
+* Switch to previous workspace
+Some users like to be able to quickly switch to the last active buffer. Since EXWM does not come with a built in way to do this, the following hack provides the function ~exwm-workspace-switch-to-last~.
+```elisp
+(defvar exwm-workspace--switch-history-hack (cons exwm-workspace-current-index '()))
+
+(add-hook 'exwm-workspace-switch-hook
+          (lambda ()
+            (setq exwm-workspace--switch-history-hack
+                  (cons exwm-workspace-current-index
+                        (car exwm-workspace--switch-history-hack)))))
+
+(defun exwm-workspace-switch-to-last ()
+  (interactive)
+  "Switch to the workspace that was used before current workspace"
+  (exwm-workspace-switch (cdr exwm-workspace--switch-history-hack)))
+```
+
+* Multi-monitor navigation
+In order to extend navigation with directions similar to the built-in [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Window-Convenience.html][windmove]] and since workspaces are regular emacs frames, [[https://www.emacswiki.org/emacs/FrameMove][framemove]] is known to work well with EXWM.
+In order to use the same keybindings as windmove use the following:
+```elisp
+(setq framemove-hook-into-windmove t)
+```
+
+** Known issues
+- Too many workspaces :: When there are too many workspaces (i.e. more than one per monitor), position of frames with respect to one another can become unpredictable and framemove will tend to switch to unactive workspaces. 
+
+- windmove and framemove :: the packages better together when ~windmove-wrap-around~ is set to ~nil~.
