@@ -93,3 +93,33 @@ In order to use the same keybindings as windmove use the following:
 - Too many workspaces :: When there are too many workspaces (i.e. more than one per monitor), position of frames with respect to one another can become unpredictable and framemove will tend to switch to unactive workspaces. 
 
 - windmove and framemove :: the packages better together when ~windmove-wrap-around~ is set to ~nil~.
+
+* Run or raise
+Some WMs like stumpWM provide a useful feature often called ~run-or-raise~ which launches a program when no instance exists, or raises its existing window into focus. The following snippet goes one step further by burying the buffer if the selected window corresponds to the related program.
+```elisp
+(defun exwm-async-run (name)
+  "Run a process asynchronously"
+  (interactive)
+  (start-process name nil name))
+
+(defun run-or-raise-or-dismiss (program program-buffer-name)
+  "If no instance of the program is running, launch the program.
+If an instance already exists, and its corresponding buffer is
+displayed on the screen, move to the buffer. If the buffer is not
+visible, switch to the buffer in the current window. Finally, if
+the current buffer is already that of the program, bury the
+buffer (=minimizing in other WM/DE)"
+  ;; check current buffer
+  (if (string= (buffer-name) program-buffer-name)
+      (bury-buffer)
+    ;; either switch to or launch program
+    (progn
+      (if (get-buffer program-buffer-name)
+          (progn
+            (if (get-buffer-window program-buffer-name)
+                (select-window (display-buffer program-buffer-name) nil)
+              (exwm-workspace-switch-to-buffer program-buffer-name)))
+        ;; start program
+        (exwm-async-run program)))))
+```
+Example: bind this function to call firefox through ~s-f~. First press of the keybinding will start firefox. Second keypress will bury the buffer. The last keypress will bring firefox back into focus.
