@@ -62,7 +62,7 @@ that you might find it useful as a starting point.
    ```elisp
    (require 'exwm)
    (require 'exwm-config)
-   (exwm-config-default)
+   (exwm-config-example)
    ```
 
 2. Link or copy `xinitrc` (from source directory) to `~/.xinitrc`.
