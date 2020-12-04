@@ -72,7 +72,7 @@ that you might find it useful as a starting point.
    xinit -- vt01
    ```
 
-**Note**: Do not use `(exwm-config-default)` in your `.emacs` when you have a
+**Note**: Do not use `(exwm-config-example)` in your `.emacs` when you have a
 customized configuration.
 
 P.S. New users often wonder how to properly launch an application in EXWM.
