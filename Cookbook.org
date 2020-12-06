@@ -66,7 +66,7 @@ You can use the same keybinding to change XKB layout in X11 windows and to `set-
 ```
 
 * Switch to previous workspace
-Some users like to be able to quickly switch to the last active buffer. Since EXWM does not come with a built in way to do this, the following hack provides the function ~exwm-workspace-switch-to-last~.
+Some users like to be able to quickly switch to the last active workspace. Since EXWM does not come with a built in way to do this, the following hack provides the function ~exwm-workspace-switch-to-last~.
 ```elisp
 (defvar exwm-workspace--switch-history-hack (cons exwm-workspace-current-index '()))
 
