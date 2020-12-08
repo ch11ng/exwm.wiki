@@ -123,3 +123,39 @@ buffer (=minimizing in other WM/DE)"
         (exwm-async-run program)))))
 ```
 Example: bind this function to call firefox through ~s-f~. First press of the keybinding will start firefox. Second keypress will bury the buffer. The last keypress will bring firefox back into focus.
+
+* Window Dedication
+
+Emacs window dedication is a very useful facility to prevent Emacs from considering a window for buffer display (see ~(set-window-dedicated-p)~).  
+
+It can be used to give exwm windows special status and avoid them being replaced by other windows (e.g. compilation or shell command windows).
+
+This makes ~s-d~ toggle dedication on a window, or with a prefix arg, set strong dedication, whereby even user-initiated switching of the buffer is blocked:
+
+``` elisp
+(defun my/set-window-dedicated (arg)
+  "Toggle loose window dedication.  If prefix ARG, set strong."
+  (interactive "P")
+  (let* ((dedicated (if arg t (if (window-dedicated-p) nil "loose"))))
+    (message "setting window dedication to %s" dedicated)
+    (set-window-dedicated-p (selected-window) dedicated)))
+(exwm-input-set-key (kbd "s-d") #'my/set-window-dedicated)
+```
+
+You may wish to automatically set all X windows to loosely dedicated:
+
+``` elisp
+(defun my/dedicate-exwm-window (&rest ignored)
+  "Loosely dedicate current window."
+  (when exwm-class-name
+    (set-window-dedicated-p (selected-window) "loose")))
+(advice-add 'exwm-manage--on-MapNotify :after 'my/dedicate-exwm-window)
+
+(defun my/undedicate-exwm-window (&rest ignored)
+  "Remove dedication on an exwm window."
+  (when exwm-class-name
+    (set-window-dedicated-p (selected-window) nil)))
+;; undedicate on unmap, otherwise Emacs window will be destroyed
+(advice-add 'exwm-manage--on-UnmapNotify :before 'my/undedicate-exwm-window)
+
+```
