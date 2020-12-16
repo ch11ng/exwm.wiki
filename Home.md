@@ -26,6 +26,14 @@ But if there have to be some, here they are (should be easily satisfied):
 * X11 server (a recent version please).
 * (optional) `dbus-launch`.
 * (optional) `gnome-settings-daemon` (or other setting daemons).
+* to add exwm to the list of available wm or de in your dm (like gdm or slim)
+  create file /usr/share/xsessions/emacs.desktop and put in it something like this
+  ```
+  [Desktop Entry]
+  Name=Emacs
+  Exec=emacs
+  Type=Application
+  ```
 
 ## Installation
 <!-- ...................................................................... -->
