@@ -128,7 +128,7 @@ Example: bind this function to call firefox through ~s-f~. First press of the ke
 
 Emacs window dedication is a very useful facility to prevent Emacs from considering a window for buffer display (see ~(set-window-dedicated-p)~).  
 
-It can be used to give exwm windows special status and avoid them being replaced by other windows (e.g. compilation or shell command windows).
+It can be used to give ~exwm~ X windows special status and avoid them being replaced by other windows (e.g. compilation or shell command windows).
 
 This makes ~s-d~ toggle dedication on a window, or with a prefix arg, set strong dedication, whereby even user-initiated switching of the buffer is blocked:
 
@@ -158,4 +158,33 @@ You may wish to automatically set all X windows to loosely dedicated:
 ;; undedicate on unmap, otherwise Emacs window will be destroyed
 (advice-add 'exwm-manage--on-UnmapNotify :before 'my/undedicate-exwm-window)
 
+```
+
+However, this is not fool-proof, and will not stop Emacs from _splitting_ windows whenever it sees fit.  Another approach below is to prevent exwm windows from being considered.
+
+* Forcing Emacs to avoid exwm (X) windows entirely
+
+One approach for this is to prevent the ~display-buffer~ from considering exwm windows.
+
+The following modifies the list returned by ~window-list-1~ during used by most placement functions, but only during ~display-buffer~ calls.  It will exclude ~exwm~ (X) windows from consideration, unless all windows in the frame are ~exwm~.  It uses ~-reject~ from ~dash.el~.
+
+``` elisp
+(defun my/window-exwm-p (window)
+  "Return t if WINDOW is exwm-mode"
+  (equal 'exwm-mode (buffer-local-value 'major-mode (window-buffer window))))
+
+;; discourage the use of exwm-windows by `display-buffer'
+(defun my/window-list-filter-advice (result)
+  "Advice fn to exclude exwm windows from returned list, unless all are exwm."
+  (or (-reject 'my/window-exwm-p result) result))
+
+(defun my/display-buffer-around-advice (orig-fun buffer-or-name
+                                        &optional action frame)
+  "Advice for `display-buffer' to only use non-exwm windows if possible."
+  (advice-add #'window-list-1 :filter-return #'my/window-list-filter-advice)
+  (unwind-protect
+      (apply orig-fun buffer-or-name action frame)
+    (advice-remove #'window-list-1 #'my/window-list-filter-advice)))
+
+(advice-add #'display-buffer :around #'my/display-buffer-around-advice)
 ```
