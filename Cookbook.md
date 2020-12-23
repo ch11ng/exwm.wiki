@@ -1,18 +1,18 @@
 This page collects useful configuration snippets.
 
-* Using `emacsclient`
+# Using `emacsclient`
 
-`emacsclient` allows you to edit a file in an already running instance of Emacs. This is handy both for opening a file from the command line and for use as your `$EDITOR` when you're interacting with Git or similar programs. See [[https://www.emacswiki.org/emacs/EmacsClient][more information about `emacsclient` on the Emacs Wiki]].
+`emacsclient` allows you to edit a file in an already running instance of Emacs. This is handy both for opening a file from the command line and for use as your `$EDITOR` when you're interacting with Git or similar programs. See [more information about `emacsclient` on the Emacs Wiki](https://www.emacswiki.org/emacs/EmacsClient).
 
-Using `emacsclient` with EXWM is pretty straightforward, but you do need to start the server that the client will connect to. To start your server, call `(server-start)`. This can either be done in your startup file, or manually once Emacs is running. [[https://github.com/ch11ng/exwm/wiki/Configuration-Example][The EXWM configuration example]] shows how to do it in the setup file.
+Using `emacsclient` with EXWM is pretty straightforward, but you do need to start the server that the client will connect to. To start your server, call `(server-start)`. This can either be done in your startup file, or manually once Emacs is running. [The EXWM configuration example](https://github.com/ch11ng/exwm/wiki/Configuration-Example) shows how to do it in the setup file.
 
 Once you've got it set up, you can quickly open a file in Emacs from the command line by running `emacsclient <path/to/file.txt>`. Similarly, if you've got `emacsclient` set as your `$EDITOR` and/or `$VISUAL` environment variables, then programs such as Git will open a new buffer for you to edit in your current Emacs instance.
 
-** Potential issues
+## Potential issues
    
-   - Running Emacs as a systemd service :: If you've got Emacs set up to run as a system service, then EXWM won't create a new server on startup, because a server is already running. This creates a problem where `emacsclient` can't find the server it's looking for and ends up either creating a new instance of Emacs or just not connecting. See [[https://github.com/ch11ng/exwm/issues/754][this issue]] for more information.
+*Running Emacs as a systemd service*: If you've got Emacs set up to run as a system service, then EXWM won't create a new server on startup, because a server is already running. This creates a problem where `emacsclient` can't find the server it's looking for and ends up either creating a new instance of Emacs or just not connecting. See [this issue](https://github.com/ch11ng/exwm/issues/754) for more information.
 
-* Changing XKB layout with EXWM
+## Changing XKB layout with EXWM
 You can use the same keybinding to change XKB layout in X11 windows and to `set-input-method` in emacs windows.
 
 ```elisp
@@ -65,8 +65,10 @@ You can use the same keybinding to change XKB layout in X11 windows and to `set-
   (kbd "C-\\") #'exwm-xkb-next-layout)
 ```
 
-* Switch to previous workspace
+# Switch to previous workspace
+
 Some users like to be able to quickly switch to the last active workspace. Since EXWM does not come with a built in way to do this, the following hack provides the function `exwm-workspace-switch-to-last`.
+
 ```elisp
 (defvar exwm-workspace--switch-history-hack (cons exwm-workspace-current-index '()))
 
@@ -82,20 +84,24 @@ Some users like to be able to quickly switch to the last active workspace. Since
   (exwm-workspace-switch (cdr exwm-workspace--switch-history-hack)))
 ```
 
-* Multi-monitor navigation
-In order to extend navigation with directions similar to the built-in [[https://www.gnu.org/software/emacs/manual/html_node/emacs/Window-Convenience.html][windmove]] and since workspaces are regular emacs frames, [[https://www.emacswiki.org/emacs/FrameMove][framemove]] is known to work well with EXWM.
+# Multi-monitor navigation
+
+In order to extend navigation with directions similar to the built-in [windmove](https://www.gnu.org/software/emacs/manual/html_node/emacs/Window-Convenience.html) and since workspaces are regular emacs frames, [framemove](https://www.emacswiki.org/emacs/FrameMove) is known to work well with EXWM.
 In order to use the same keybindings as windmove use the following:
 ```elisp
 (setq framemove-hook-into-windmove t)
 ```
 
-** Known issues
-- Too many workspaces :: When there are too many workspaces (i.e. more than one per monitor), position of frames with respect to one another can become unpredictable and framemove will tend to switch to unactive workspaces. 
+## Known issues
 
-- windmove and framemove :: the packages better together when `windmove-wrap-around` is set to `nil`.
+*Too many workspaces*: When there are too many workspaces (i.e. more than one per monitor), position of frames with respect to one another can become unpredictable and framemove will tend to switch to unactive workspaces. 
 
-* Run or raise
+*windmove and framemove*: the packages better together when `windmove-wrap-around` is set to `nil`.
+
+# Run or raise
+
 Some WMs like stumpWM provide a useful feature often called `run-or-raise` which launches a program when no instance exists, or raises its existing window into focus. The following snippet goes one step further by burying the buffer if the selected window corresponds to the related program.
+
 ```elisp
 (defun exwm-async-run (name)
   "Run a process asynchronously"
@@ -122,9 +128,10 @@ buffer (=minimizing in other WM/DE)"
         ;; start program
         (exwm-async-run program)))))
 ```
+
 Example: bind this function to call firefox through `s-f`. First press of the keybinding will start firefox. Second keypress will bury the buffer. The last keypress will bring firefox back into focus.
 
-* Window Dedication
+# Window Dedication
 
 Emacs window dedication is a very useful facility to prevent Emacs from considering a window for buffer display (see `(set-window-dedicated-p)`).  
 
@@ -162,7 +169,7 @@ You may wish to automatically set all X windows to loosely dedicated:
 
 However, this is not fool-proof, and will not stop Emacs from _splitting_ windows whenever it sees fit.  Another approach below is to prevent exwm windows from being considered.
 
-* Forcing Emacs to avoid exwm (X) windows entirely
+# Forcing Emacs to avoid exwm (X) windows entirely
 
 One approach for this is to prevent the `display-buffer` from considering exwm windows.
 
