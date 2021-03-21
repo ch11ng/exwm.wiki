@@ -173,7 +173,9 @@ They even work in normal buffers; take this into account when you make a global
 key binding.
 
 Global key bindings can be defined by customizing `exwm-input-global-keys`.
+
 By default there is no global key biding.
+
 Key bindings in the following table are recommended however:
 
 | Key            | Command                            | Remark |
@@ -195,6 +197,12 @@ If you decide to set `exwm-input-global-keys` directly, here is an example:
                         (exwm-workspace-switch-create ,i))))
                   (number-sequence 0 9))))
 ```
+
+**Note:** customizing this variable may introduce some quirks (mentioned below), so one may be better of setting the `exwm-input-prefix-keys` instead to avoid these quirks. However, `exwm-input-prefix-keys` only works in EXWM line-mode and not in EXWM char-mode.
+
+The quirks of `exwm-input-global-keys` one may experience are:
+- customization of `exwm-input-global-keys` should be done before calling `exwm-enable`, any changing to `exwm-input-global-keys` after EXWM has finished instantialization won't take effect.
+- customize `exwm-input-global-keys` may make starting EXWM a bit slower than usual.
 
 ### Local key bindings
 <!-- ...................................................................... -->
