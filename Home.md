@@ -198,7 +198,7 @@ If you decide to set `exwm-input-global-keys` directly, here is an example:
                   (number-sequence 0 9))))
 ```
 
-**Note:** customizing this variable may introduce some quirks (mentioned below), so one may be better of setting the `exwm-input-prefix-keys` instead to avoid these quirks. However, `exwm-input-prefix-keys` only works in EXWM line-mode and not in EXWM char-mode.
+**Note:** customizing `exwm-input-global-keys` may introduce a bit of a quirk or two on GNU-Linux operating system (described below), so one may prefer setting the `exwm-input-prefix-keys` instead to avoid this quirk. However, `exwm-input-prefix-keys` works only in EXWM line-mode and not in EXWM char-mode.
 
 The quirks of `exwm-input-global-keys` one may experience are:
 - customization of `exwm-input-global-keys` should be done before calling `exwm-enable`, any changing to `exwm-input-global-keys` after EXWM has finished instantialization won't take effect.
@@ -487,6 +487,23 @@ It's disabled by default and can be enabled with the following lines:
 
 **Note**: The system tray is displayed on active workspace only.
 
+## Query EXWM for window information
+### Getting process ID of an EXWM buffer
+
+Try
+
+```
+(let* ((buf (or buffer-or-name (current-buffer)))
+       (id (exwm--buffer->id (get-buffer buf)))) ; ID of X window being displayed
+     (if id
+          (slot-value (xcb:+request-unchecked+reply
+                           exwm--connection
+                           (make-instance 'xcb:ewmh:get-_NET_WM_PID :window id))
+                       'value)
+        (user-error "Target buffer %S is not an X window managed by EXWM!"
+                    buf)))
+```
+
 ## One last thing
 <!-- ...................................................................... -->
 EXWM cannot make an X window manager by itself; you must tell X to do it.
@@ -524,6 +541,9 @@ where `vt01` indicates you are starting X from `tty1`.
 
 Quitting EXWM is as easy as how you do in Emacs (<kbd>C-x C-c</kbd> perhaps).
 You can also restart EXWM in place with `exwm-restart`.
+
+### EXWM on top of another WM
+One can run EXWM on top of another window manager (eg. XFCE4) as well. start the "other" window manager, then start Emacs in order to start EXWM, then EXWM should be running on top of the "other" window manager.
 
 ## Appendices
 <!-- ...................................................................... -->
