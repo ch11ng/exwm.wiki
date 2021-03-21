@@ -18,6 +18,7 @@
   + [(Optional) RandR (multi-screen)](../wiki#randr-multi-screen)
   + [(Optional) Compositing manager](../wiki#compositing-manager)
   + [(Optional) System tray](../wiki#system-tray)
+  + [Get EXWM window information](../wiki#query-exwm-for-window-information)
   + [One last thing](../wiki#one-last-thing)
   + [Appendices](../wiki#appendices)
     - [FAQ](HOME#faq)
