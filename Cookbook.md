@@ -195,3 +195,21 @@ The following modifies the list returned by `window-list-1` during used by most 
 
 (advice-add #'display-buffer :around #'my/display-buffer-around-advice)
 ```
+
+## Programmatically sending keys to X applications
+
+If you want to send keys to a different application - say, a reload event to your browser - you can use [`xdotool`](https://github.com/jordansissel/xdotool) to do so. It needs an X window ID to be able to send to an application that's not currently focused, so we need to provide that. 
+
+```elisp
+(defun my/page-reload ()
+  "Send a reload event to Firefox."
+  (interactive)
+  (let ((key "F5")
+        (window-id (with-current-buffer (get-buffer "firefox")
+                     (exwm--buffer->id (current-buffer)))))
+    (shell-command-to-string
+     (format "xdotool key --window %s %s" window-id key))))
+
+```
+
+See the [manpage](https://man.archlinux.org/man/xdotool.1) for the full list of `xdotool` capabilities.
