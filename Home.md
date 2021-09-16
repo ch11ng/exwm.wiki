@@ -297,6 +297,43 @@ You may change the behaviors by setting the corresponding variables.
 Be sure to include a button-down event (e.g. <kbd>\<down-mouse-1\></kbd>)
 in the key sequence to make it sense.
 
+## Input Method
+<!-- ...................................................................... -->
+After setting up EXWM, you can use Emacs built-in input method, e.g. C-\ and
+choose `chinese-py`. However, the input method will only work in the emacs
+buffer. If you switch to another buffer like LibreOffice, C-\ will not work in
+`line-mode`.
+
+In order to make the input method work for each buffer, you can use `exwm-xim`.
+There is emacs init setup example under
+https://parrotsec-cn.org/t/exwm/2748
+
+Generally, the following will work:
+
+```
+#+BEGIN_SRC emacs-lisp
+  (require 'exwm)
+
+  ;; simpel system tray
+  (require 'exwm-systemtray)
+  (exwm-systemtray-enable)
+
+  (require 'exwm-config)
+  (exwm-config-example)
+
+  ;; using xim input
+  (setenv "GTK_IM_MODULE" "xim")
+  (setenv "QT_IM_MODULE" "xim")
+  (setenv "XMODIFIERS" "@im=exwm-xim")
+  (setenv "CLUTTER_IM_MODULE" "xim"))
+  (require 'exwm-xim)
+  (exwm-xim-enable)
+  (push ?\C-\\ exwm-input-prefix-keys)   ;; use Ctrl + \ to switch input method
+#+END_SRC
+```
+
+If you have problem, please refer to the issue #846 .
+
 ## Layout modes
 <!-- ...................................................................... -->
 There are three layout modes supported in EXWM, i.e. tiling, floating and
