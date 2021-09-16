@@ -11,6 +11,7 @@
     - [Simulation keys](../wiki#simulation-keys)
     - [Button-related key bindings](../wiki#button-related-key-bindings)
   + [Layout modes](../wiki#layout-modes)
+  + [Input Method](../wiki#input-method)
   + [Workspace](../wiki#workspace)
     - [X window handling among workspaces](../wiki#x-window-handling-among-workspaces)
     - [Autohide minibuffer & echo area](../wiki#autohide-minibuffer--echo-area)
