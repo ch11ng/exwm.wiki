@@ -332,7 +332,8 @@ Generally, the following will work:
 #+END_SRC
 ```
 
-If you have problem, please refer to the issue #846 .
+If you have problem, please refer to the issue 
+https://github.com/ch11ng/exwm/issues/846
 
 ## Layout modes
 <!-- ...................................................................... -->
