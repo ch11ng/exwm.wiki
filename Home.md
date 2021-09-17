@@ -314,7 +314,7 @@ Generally, the following will work:
 #+BEGIN_SRC emacs-lisp
   (require 'exwm)
 
-  ;; simpel system tray
+  ;; simple system tray
   (require 'exwm-systemtray)
   (exwm-systemtray-enable)
 
