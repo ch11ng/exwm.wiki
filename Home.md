@@ -366,9 +366,11 @@ allow-loopback-pinentry
 #+END_EXAMPLE
 ```
 3. restart gpg
+```
 #+BEGIN_SRC shell
 gpgconf --reload gpg-agent
 #+END_SRC
+```
 
 Let us know if you have further problem.
 
