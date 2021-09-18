@@ -331,6 +331,47 @@ Generally, the following will work:
 If you have problem, please refer to the issue 
 https://github.com/ch11ng/exwm/issues/846
 
+## GPG pinentry
+<!-- ...................................................................... -->
+Some people may find problems in using GPG under EXWM, especially the pinentry
+is not working properly.
+
+It is recommended to not use the external pinentry, rather, we can setup to
+use the emacs internal pinentry. The following works for me.
+
+1. emacs config
+```
+#+BEGIN_SRC emacs-lisp
+    ;; let's get encryption established
+    (setenv "GPG_AGENT_INFO" nil)  ;; use emacs pinentry
+    (setq auth-source-debug t)
+
+    (setq epg-gpg-program "gpg2")  ;; not necessary
+    (require 'epa-file)
+    (epa-file-enable)
+    (setq epa-pinentry-mode 'loopback)
+    (setq epg-pinentry-mode 'loopback)
+    (pinentry-start)
+
+    (require 'org-crypt)
+    (org-crypt-use-before-save-magic)
+#+END_SRC
+```
+
+2. ~/.gnupg/gpg-agent.conf
+```
+#+BEGIN_EXAMPLE
+allow-emacs-pinentry
+allow-loopback-pinentry
+#+END_EXAMPLE
+```
+3. restart gpg
+#+BEGIN_SRC shell
+gpgconf --reload gpg-agent
+#+END_SRC
+
+Let us know if you have further problem.
+
 ## Layout modes
 <!-- ...................................................................... -->
 There are three layout modes supported in EXWM, i.e. tiling, floating and
