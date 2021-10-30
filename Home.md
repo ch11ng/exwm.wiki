@@ -1151,6 +1151,19 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### 0.25
+<!-- ...................................................................... -->
+
+What's new:
+
+* New (acting) maintainer: Adrián Medraño Calvo (@medranocalvo).
+
+Major fixes:
+
+* Make `winner-mode` aware of windows where only mouse event happened.
+* Reset fullscreen state when unsetting fullscreen mode.
+
+
 #### 0.24
 <!-- ...................................................................... -->
 
