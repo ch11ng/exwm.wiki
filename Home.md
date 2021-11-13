@@ -1151,6 +1151,17 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### 0.26
+<!-- ...................................................................... -->
+
+What's new:
+
+* Cache querying of frame parameters for improved performance.
+* Let third party libraries detect XIM buffers (`exwm-xim-buffer-p`).
+
+A warm welcome to new EXWM contributors Feng Shu (@tumashu) and Matt Beshara
+(@mattbeshara).  Thank you!
+
 #### 0.25
 <!-- ...................................................................... -->
 
@@ -1162,7 +1173,6 @@ Major fixes:
 
 * Make `winner-mode` aware of windows where only mouse event happened.
 * Reset fullscreen state when unsetting fullscreen mode.
-
 
 #### 0.24
 <!-- ...................................................................... -->
