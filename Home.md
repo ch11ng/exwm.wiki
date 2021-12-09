@@ -395,12 +395,20 @@ pinentry-program /usr/bin/pinentry-tty
 #+END_EXAMPLE
 ```
 
-3. restart gpg
+3. ~/.xprofile
+```
+#+BEGIN_EXAMPLE
+export GPG_TTY=$(tty)
+#+END_EXAMPLE
+```
+
+4. restart gpg
 ```
 #+BEGIN_SRC shell
 gpgconf --reload gpg-agent
 #+END_SRC
 ```
+
 
 ## Layout modes
 <!-- ...................................................................... -->
