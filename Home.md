@@ -384,7 +384,6 @@ There is also a pinentry-tty tutorial on emacs, which depends on pinentry.el.
   :config
   (pinentry-start) )
 #+END_SRC
-
 ```
 2. ~/.gnupg/gpg-agent.conf
 ```
