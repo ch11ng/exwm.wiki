@@ -374,6 +374,34 @@ gpgconf --reload gpg-agent
 
 Let us know if you have further problem.
 
+There is also a pinentry-tty tutorial on emacs, which depends on pinentry.el.
+1. emacs config
+```
+#+BEGIN_SRC emacs-lisp
+;You can use your favorite package manager to install pinentry, and then start pinentry when you start emacs. 
+(use-package pinentry
+  :ensure t
+  :config
+  (pinentry-start) )
+#+END_SRC
+
+```
+2. ~/.gnupg/gpg-agent.conf
+```
+#+BEGIN_EXAMPLE
+enable-ssh-support
+allow-emacs-pinentry
+pinentry-program /usr/bin/pinentry-tty
+#+END_EXAMPLE
+```
+
+3. restart gpg
+```
+#+BEGIN_SRC shell
+gpgconf --reload gpg-agent
+#+END_SRC
+```
+
 ## Layout modes
 <!-- ...................................................................... -->
 There are three layout modes supported in EXWM, i.e. tiling, floating and
