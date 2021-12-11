@@ -23,7 +23,7 @@ The following instructions assume a `bash` shell.
    At last, note that the documentation is not built and GIF support is disabled in the script below.  Would you want to enable them, please delete the `--without-makeinfo` and `--without-gif` arguments.
 
    ```bash
-   $ git clone --branch emacs-26.3 'git://git.sv.gnu.org/emacs.git /opt/src/emacs-x11'
+   $ git clone --branch emacs-26.3 'git://git.sv.gnu.org/emacs.git' /opt/src/emacs-x11
    $ cd /opt/src/emacs-x11
    $ sh autogen.sh
    $ mkdir build
