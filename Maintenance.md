@@ -37,6 +37,12 @@ The GNU ELPA repository is hosted on Savannah (https://savannah.gnu.org/projects
 
     Same for XELB.
 
+# EXWM Testing Team
+
+|   | general | client | floating | fullscreen | randr | systemtray |
+| - | - | - | - | - | - | - |
+| [@jaor](https://github.com/jaor) | ✓ ||||| ✓ |
+
 # Merging contributions
 
 Contributions usually come in the form of Pull Requests in GitHub.
