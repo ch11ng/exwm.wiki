@@ -24,7 +24,7 @@ But if there have to be some, here they are (should be easily satisfied):
   You should probably hide menu-bar, tool-bar, scroll-bar etc to make more room
   for X windows.
 * X11 server (a recent version please).
-* (optional) `dbus-launch`.
+* (optional) `dbus-launch`. (NOTE: Do not use on Arch Linux. See https://github.com/ch11ng/exwm/issues/865)
 * (optional) `gnome-settings-daemon` (or other setting daemons).
 * to add exwm to the list of available wm or de in your dm (like gdm or slim)
   create file /usr/share/xsessions/emacs.desktop and put in it something like this
