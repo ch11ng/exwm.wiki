@@ -14,3 +14,5 @@ https://github.com/mooz/xkeysnail
 https://github.com/kozikow/keyremaplinux
 https://github.com/snyball/Hawck
 https://github.com/david-janssen/kmonad
+7. Camera/Webcam
+https://codeberg.org/akib/emacs-camera
