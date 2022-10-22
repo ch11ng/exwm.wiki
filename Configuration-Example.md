@@ -132,7 +132,7 @@ in the configuration of EXWM.
 ```
 
 ## Configuration of X init script
-`~/.xinitrc`:
+`~/.xinitrc` (or `~/.xsession` if you are using a login manager):
 
 ```shell
 # You may need to comment out the next line to disable access control.
