@@ -65,8 +65,8 @@ Use the following commit message when merging Pull Requests (no reason other tha
  3. Push to both GNU ELPA and ch11ng.github.org.  The tag should only be pushed
     to the latter.
     ```sh
-    git push --dry-run ch11ng.github.com 0.XY:master 0.XY
     git push --dry-run elpa.gnu.org 0.XY:externals/exwm
+    git push --dry-run ch11ng.github.com 0.XY:master 0.XY
     ```
     Drop `--dry-run` after review.
  4. Edit the `Changelog` header in the wiki home-page:
