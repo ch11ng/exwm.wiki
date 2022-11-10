@@ -92,7 +92,7 @@ Use the following commit message when merging Pull Requests (no reason other tha
     - Go to https://github.com/ch11ng/exwm/releases
     - Choose tag: `0.XY`
     - Release title:
-      > Bump version to 0.XY
+      > 0.XY
     - Describe this release:
       > https://elpa.gnu.org/packages/exwm-0.XY.tar
 
