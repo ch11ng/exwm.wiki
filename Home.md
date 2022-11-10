@@ -1200,6 +1200,10 @@ Caveats:
 
 * Systemtray does not support transparency when Emacs uses 32-bit visuals.  Help wanted!
 
+A warm welcome to new EXWM contributors Elijah Malaby (@djeis97), Manuel Giraud (@mgi) and James (@j4m3s-s).  Thank you!
+
+Special thanks to long-time contributor Steven Allen (@Stebalien), and to everyone helping each other in the tickets.  Thank you as well!
+
 #### 0.26
 <!-- ...................................................................... -->
 
