@@ -98,26 +98,7 @@ Use the following commit message when merging Pull Requests (no reason other tha
 
 # Check assignment
 
-See https://www.gnu.org/prep/maintain/maintain.html#Copyright-Papers.
-
-Ask for an account on Fencepost: https://www.gnu.org/software/README.accounts.html
-
-Check name on copyright.list
-
-The copyright clecks can check it for you while you don't have access to Fencepost:
-
-> To: fsf-records@gnu.org
-> Subject: Check whether papers have been received
->
-> Dear GNU,
->
-> I am maintaining the GNU ELPA package EXWM and would like you to confirm that
-> the following person’s papers for GNU ELPA have been received:
->
->	NAME <EMAIL>
->
-> Thank you in advance,
-> MAINTAINER.
+Disregard https://www.gnu.org/prep/maintain/maintain.html#Copyright-Papers: as part of GNU ELPA we must ask the ELPA Maintainers (Stefan Monnier as of 2022, otherwise ask emacs-devel@gnu.org) to check copyright assignment for us.
 
 # Chores
 
