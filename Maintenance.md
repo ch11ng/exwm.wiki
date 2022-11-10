@@ -94,7 +94,7 @@ Use the following commit message when merging Pull Requests (no reason other tha
     - Release title:
       > Bump version to 0.XY
     - Describe this release:
-      > http://elpa.gnu.org/packages/exwm-0.XY.tar
+      > https://elpa.gnu.org/packages/exwm-0.XY.tar
 
 # Check assignment
 
