@@ -1186,6 +1186,20 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### 0.27
+<!-- ...................................................................... -->
+
+Major fixes:
+
+* Support 32-bit visuals (Emacs' `alpha-background`).
+* Systemtray supports adjusting its background color to Emacs' background color.
+* Hide `tab-bar` in floating windows.
+* Improvements to focus support on Emacs 29
+
+Caveats:
+
+* Systemtray does not support transparency when Emacs uses 32-bit visuals.  Help wanted!
+
 #### 0.26
 <!-- ...................................................................... -->
 
