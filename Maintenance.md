@@ -53,6 +53,10 @@ Contributions usually come in the form of Pull Requests in GitHub.
  4. Check copyright assignment or trivial tiny change
  5. Check commit messages (incl. `Copyright-paperwork-exempt: yes`)
 
+Use the following commit message when merging Pull Requests (no reason other than consistency):
+
+> Merge branch 'CONTRIBUTOR.github.com/BRANCH' into externals/exwm
+
 # Releasing
 
  1. Create a commit increasing the value of the `Version:` field in `exwm.el`.
