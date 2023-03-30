@@ -2,7 +2,7 @@
 This page contains screenshots for illustrating various features of EXWM.
 You may open the images in new tabs/windows to see them more clearly.
 
-#### Tilling layout
+#### Tiling layout
 <!-- ...................................................................... -->
 [[images/tiling.png]]
 + Contents: Chromium (top left), LXTerminal (bottom left), EWW (right).
