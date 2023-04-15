@@ -943,13 +943,13 @@ It has been reported that remapping keys with `xcape` does not work correctly wh
 It's found that there will be a long delay in response if Xmodmap is used in changing keyboard mapping. Because Xmodmap is inefficient in handling a file with too many lines. It's built around Xlib and would make an individual call to XChangeKeyboardMapping (which is synchronous) for each effective line beginning with keycode. This may not be noticeable for the C implementation but really a challenge for XELB. 
 
 In addition, Xmodmap and xcape mentioned above won't work in the console and neither in a virtual machine guest (vmware).
-Two better alternatives (works every where, no need to specify hardware ids) will be
+Two better alternatives (works everywhere, no need to specify hardware ids) will be
 https://github.com/kozikow/keyremaplinux
 https://github.com/snyball/Hawck
 
 #### Android Emulator window is flickering in tiling mode
 Android Emulator is wrongfully detected to be able to work in tiling mode.
-Select it's window and press <kbd>C-c C-t C-f</kbd> to enable floating mode. You can force it to be  created in floating mode with the following configuration:
+Select its window and press <kbd>C-c C-t C-f</kbd> to enable floating mode. You can force it to be created in floating mode with the following configuration:
 ```
 (setq exwm-manage-configurations '(((string-match-p "^ ?Android Emulator -" exwm-title)
                                     floating t)))
