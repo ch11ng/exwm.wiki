@@ -174,7 +174,7 @@ key binding.
 
 Global key bindings can be defined by customizing `exwm-input-global-keys`.
 
-By default there is no global key biding.
+By default there is no global key binding.
 
 Key bindings in the following table are recommended however:
 
