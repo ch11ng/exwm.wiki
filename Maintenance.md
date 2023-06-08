@@ -50,8 +50,15 @@ Contributions usually come in the form of Pull Requests in GitHub.
  1. Review
  2. Test
  3. Check style (indentation, doc, etc.)
- 4. Check copyright assignment or trivial tiny change
- 5. Check commit messages (incl. `Copyright-paperwork-exempt: yes`)
+ 4. [Check copyright assignment](https://github.com/ch11ng/exwm/wiki/Maintenance/_edit#check-assignment) or trivial tiny change
+    * If it is a trivial change append `Copyright-paperwork-exempt: yes` to the commit message
+ 5. [Check commit messages](https://github.com/ch11ng/exwm/wiki/Maintenance#commit-messages)
+
+Merge with:
+
+```
+git merge --ff-only
+```
 
 Use the following commit message when merging Pull Requests (no reason other than consistency):
 
@@ -107,6 +114,8 @@ Disregard https://www.gnu.org/prep/maintain/maintain.html#Copyright-Papers: as p
 # Commit messages
 
 We follow Emacs commit message conventions.  See http://git.savannah.gnu.org/cgit/emacs.git/tree/CONTRIBUTE#Commit+messages.
+
+Remember to add the `Copyright-paperwork-exempt: yes` [trailer line](https://git-scm.com/docs/git-interpret-trailers) for trivial changes without assignment.
 
 # New maintainer
 
