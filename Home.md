@@ -1186,6 +1186,12 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
+#### Unreleased
+
+* Run hooks on the correct buffer upon button click
+
+A warm welcome to new EXWM contributor Nacho Barrientos (@nbarrientos).  Thank you!
+
 #### 0.27
 <!-- ...................................................................... -->
 
