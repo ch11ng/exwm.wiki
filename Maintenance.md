@@ -109,7 +109,9 @@ Use the following commit message when merging Pull Requests (no reason other tha
 
 Propose contributors to assign copyright to the FSF for contributions to Emacs.  Examples:
 
-> Please consider assigning copyright to the FSF for Emacs-related contributions, so that I can accept further contributions in the future.  Have a look https://www.gnu.org/software/emacs/manual/html_node/emacs/Copyright-Assignment.html for the process.  You are welcome to ask questions here or in emacs-devel@gnu.org.
+> Please consider assigning copyright to the FSF for Emacs-related contributions, so that I can accept further contributions in the future.  Have a look at https://www.gnu.org/software/emacs/manual/html_node/emacs/Copyright-Assignment.html for the process.  You are welcome to ask questions here or in emacs-devel@gnu.org.
+
+> Please consider assigning copyright to the FSF for Emacs-related contributions, otherwise I won't be able to accept further contributions in the future.  I'd like more contributions from you in the future! Have a look a https://www.gnu.org/software/emacs/manual/html_node/emacs/Copyright-Assignment.html for the process or ask here or in [emacs-devel@gnu.org](mailto:emacs-devel@gnu.org).  Depending on where you live and your situation it might be quick or more... paperworky.
 
 > I couldn't find your copyright assignment.  EXWM is part of GNU ELPA, which is part of GNU Emacs.  Contributions to Emacs must have their copyright assigned to the FSF (with some exceptions), see https://www.gnu.org/software/emacs/manual/html_node/emacs/Copyright-Assignment.html.  I'm afraid that I can't accept your contribution without the assignment, so I kindly ask you to assign copyright for this  contribution (or all contributions to Emacs) to the FSF.  The process roughly consists of you signing the assignment and possibly your employer signing a disclaimer, then sending it to the FSF and waiting
 
