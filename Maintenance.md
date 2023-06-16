@@ -110,6 +110,17 @@ Disregard https://www.gnu.org/prep/maintain/maintain.html#Copyright-Papers: as p
 # Chores
 
 * Copyright years shall be increased every year.  See http://git.savannah.gnu.org/cgit/emacs.git/tree/admin/notes/years.
+  1. Find affected files:
+
+     ```
+     git grep Copyright -- '*.el'
+     ```
+  2. Increase the range in each header.
+  3. Use customary commit message
+
+     ```
+     git commit -m 'Update copyright year to 20XY'
+     ```
 
 # Commit messages
 
