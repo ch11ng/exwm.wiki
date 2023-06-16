@@ -103,9 +103,42 @@ Use the following commit message when merging Pull Requests (no reason other tha
     - Describe this release:
       > https://elpa.gnu.org/packages/exwm-0.XY.tar
 
-# Check assignment
+# Check copyright assignment
 
-Disregard https://www.gnu.org/prep/maintain/maintain.html#Copyright-Papers: as part of GNU ELPA we must ask the ELPA Maintainers (Stefan Monnier as of 2022, otherwise ask emacs-devel@gnu.org) to check copyright assignment for us.
+**Disregard** https://www.gnu.org/prep/maintain/maintain.html#Copyright-Papers: as part of GNU ELPA we must ask the ELPA Maintainers (Stefan Monnier as of 2022, otherwise ask emacs-devel@gnu.org) to check copyright assignment for us.
+
+Propose contributors to assign copyright to the FSF for contributions to Emacs.  Examples:
+
+> Please consider assigning copyright to the FSF for Emacs-related contributions, so that I can accept further contributions in the future.  Have a look https://www.gnu.org/software/emacs/manual/html_node/emacs/Copyright-Assignment.html for the process.  You are welcome to ask questions here or in emacs-devel@gnu.org.
+
+> I couldn't find your copyright assignment.  EXWM is part of GNU ELPA, which is part of GNU Emacs.  Contributions to Emacs must have their copyright assigned to the FSF (with some exceptions), see https://www.gnu.org/software/emacs/manual/html_node/emacs/Copyright-Assignment.html.  I'm afraid that I can't accept your contribution without the assignment, so I kindly ask you to assign copyright for this  contribution (or all contributions to Emacs) to the FSF.  The process roughly consists of you signing the assignment and possibly your employer signing a disclaimer, then sending it to the FSF and waiting
+
+> You would have to assign copyright to the FSF or sign a disclaimer.  This requires some paperwork (which sometimes can be done online, and othertimes must be done per snail-mail). If you’ve never heard about this, I can expand on it, just let me know.
+
+> To: assign@gnu.org
+>
+> REQUEST: SEND FORM FOR PAST AND FUTURE CHANGES
+>
+> [What is the name of the program or package you're contributing to?]
+>
+> [Did you copy any files or text written by someone else in these changes?  Even if that material is free software, we need to know about it.]
+>
+> [Do you have an employer who might have a basis to claim to own your changes?  Do you attend a school which might make such a claim?]
+>
+> [For the copyright registration, what country are you a citizen of?]
+>
+> [What year were you born?]
+>
+> [Please write your email address here.]
+>
+> [Please write your postal address here.]
+>
+> [Which files have you changed so far, and which new files have you written so far?]
+
+See:
+* https://www.gnu.org/software/emacs/manual/html_node/emacs/Copyright-Assignment.html
+* https://www.gnu.org/prep/maintain/maintain.html#Copyright-Papers
+* https://www.fsf.org/blogs/licensing/FSF-copyright-handling
 
 # Chores
 
