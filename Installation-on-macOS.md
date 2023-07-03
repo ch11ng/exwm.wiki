@@ -4,15 +4,27 @@ This page explains how to install EXWM as the XQuartz window manager on macOS.
 
 The following instructions assume a `bash` shell.
 
-1. Install XQuartz
+1. Install XQuartz.
 
    Follow instructions at https://www.xquartz.org.
 
 2. Install the X11 version of Emacs.
 
-   Emacs with X11 support is seldom packaged for macOS.  For example, the Homebrew package manager only distributes Emacs with Cocoa support.  In that case, Emacs can be built from source with X11 support.  
+   Many Emacs packages for macOS do not come with X11 support.  For example, the Homebrew package manager only distributes Emacs with Cocoa support.  The following options are available for installing X11 Emacs on MacOS:
 
-   > NOTE: Please, report whether other package managers (MacPorts, Fink, ...) distribute the X11 version of Emacs.
+   **From MacPorts**
+
+   The `x11` variant of Emacs comes with X11 support using Lucid widgets and can be installed with the following command (after [installing MacPorts](https://www.macports.org/install.php)):
+
+   ```bash
+   $ sudo port install emacs +x11
+   ```
+
+   Either the ` +gtk` or ` +motif` flags can be appended to the above command before running it to instead use the GTK or Motif toolkits, respectively.
+
+   > NOTE: Please, report whether other package managers (Fink, Nix ...) distribute the X11 version of Emacs.
+
+   **From source**
 
    Using different versions of Emacs can lead to issues with byte-compiled code; make sure to check out the tag corresponding to other installed Emacs version, if any.  In the instructions below, we assume Emacs 26 is already installed on the machine, therefore select the `emacs-26.3` tag.
 
