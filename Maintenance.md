@@ -50,7 +50,7 @@ Contributions usually come in the form of Pull Requests in GitHub.
  1. Review
  2. Test
  3. Check style (indentation, doc, etc.)
- 4. [Check copyright assignment](https://github.com/ch11ng/exwm/wiki/Maintenance#check-assignment) or trivial tiny change
+ 4. [Check copyright assignment](https://github.com/ch11ng/exwm/wiki/Maintenance#check-copyright-assignment) or trivial tiny change
     * If it is a trivial change append `Copyright-paperwork-exempt: yes` to the commit message
  5. [Check commit messages](https://github.com/ch11ng/exwm/wiki/Maintenance#commit-messages)
 
