@@ -1188,9 +1188,13 @@ This is a brief record of major changes made to each release.
 
 #### Unreleased
 
-* Run hooks on the correct buffer upon button click
+What's new:
 
-A warm welcome to new EXWM contributor Nacho Barrientos (@nbarrientos).  Thank you!
+* Run hooks on the correct buffer upon button click
+* Improve robustness upon connection errors.
+* Support placing docks on monitor edges on multi-monitor setups
+
+A warm welcome to new EXWM contributors Nacho Barrientos (@nbarrientos) and Jo Gay (@jollm).  Thank you!
 
 #### 0.27
 <!-- ...................................................................... -->
