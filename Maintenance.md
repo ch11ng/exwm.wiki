@@ -47,6 +47,31 @@ The GNU ELPA repository is hosted on Savannah (https://savannah.gnu.org/projects
 
 > I'd like to ask you whether you'd want to form part of **EXWM's Testing Team**.  Before tagging a new release, I'll open a ticket _@-mentioning_ members of the team, with the intention of obtaining feedback about the changes before deploying (note that I only use a small part of EXWM's features).  You can also volunteer for testing specific features (_client_, _floating_, _fullscreen_, _randr_ and _systemtray_ at the moment), in which case I'll also _@-mention_ you on changes related to the area.  There are no obligations attached to becoming a member: you'll receive a notification, I'll be grateful if you can test and report.  You can leave the team by letting me know or erasing your handle from [Maintenance](https://github.com/ch11ng/exwm/wiki/Maintenance) yourself.
 
+## Call for Testing
+
+This is a DRAFT.
+
+Create a new ticket:
+
+ 1. Subject
+    > Call for testing of EXWM 0.XY
+ 1. Content
+    > We will soon release EXWM 0.XY, which incorporates improvements in the following areas:
+    > * [INSERT CHANGELOG]
+    > Please test the latest commit on the `master` branch, or install the latest GNU-devel package (https://elpa.gnu.org/devel/exwm.html).
+    >
+    > EXWM's Testing Team, please test and report back if possible ([INSERT _@-mentions_]).  All users are invited to test and report.
+    >
+    > Will release in N days.
+    >
+    > Thank you.
+    
+    1. Replace the correct version number
+    1. Replace the ChangeLog
+    1. Add link to GNU-devel tarball?
+    1. Add EXWM's Testing Team _@-mentions_
+    1. Replace expected release date.
+
 # Merging contributions
 
 Contributions usually come in the form of Pull Requests in GitHub.
