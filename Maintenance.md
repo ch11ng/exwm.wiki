@@ -39,9 +39,9 @@ The GNU ELPA repository is hosted on Savannah (https://savannah.gnu.org/projects
 
 # EXWM's Testing Team
 
-|   | general | client | floating | fullscreen | randr | systemtray |
-| - | - | - | - | - | - | - |
-| [@jaor](https://github.com/jaor) | ✓ ||||| ✓ |
+|   | general | client | floating | fullscreen | minibuffer | randr | systemtray |
+| - | - | - | - | - | - | - | - |
+| [@jaor](https://github.com/jaor) | ✓ ||||||| ✓ |
 
 ## Inviting new members
 
