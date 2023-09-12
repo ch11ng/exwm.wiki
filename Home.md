@@ -654,8 +654,9 @@ where `vt01` indicates you are starting X from `tty1`.
 Quitting EXWM is as easy as how you do in Emacs (<kbd>C-x C-c</kbd> perhaps).
 You can also restart EXWM in place with `exwm-restart`.
 
-### EXWM on top of another WM
-One can run EXWM on top of another window manager (eg. XFCE4) as well. start the "other" window manager, then start Emacs in order to start EXWM, then EXWM should be running on top of the "other" window manager.
+### EXWM on top of a desktop environment
+
+One can run EXWM on top of a fully fledged desktop environment (e.g. XFCE4).  In order to do that, start the desktop environment and then start Emacs, load EXWM, execute `exwm-init` and agree to replacing current window manager.
 
 ## Appendices
 <!-- ...................................................................... -->
