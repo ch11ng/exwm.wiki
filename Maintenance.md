@@ -41,7 +41,8 @@ The GNU ELPA repository is hosted on Savannah (https://savannah.gnu.org/projects
 
 |   | general | client | floating | fullscreen | minibuffer | randr | systemtray |
 | - | - | - | - | - | - | - | - |
-| [@jaor](https://github.com/jaor) | ✓ ||||||| ✓ |
+| [@jaor](https://github.com/jaor) | ✓ |||||| ✓ |
+| [@zhenhua-wang](https://github.com/zhenhua-wang) | ✓ |||| ✓ |||
 
 ## Inviting new members
 
