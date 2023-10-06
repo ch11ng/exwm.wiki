@@ -1187,15 +1187,22 @@ functions for browsing and switching to EXWM buffers.
 <!-- ...................................................................... -->
 This is a brief record of major changes made to each release.
 
-#### Unreleased
+#### 0.28
+<!-- ...................................................................... -->
 
 What's new:
 
-* Run hooks on the correct buffer upon button click
-* Improve robustness upon connection errors.
 * Support placing docks on monitor edges on multi-monitor setups
 
+Major fixes:
+
+* Run hooks on the correct buffer upon button click
+* Improve robustness upon connection errors.
+
 A warm welcome to new EXWM contributors Nacho Barrientos (@nbarrientos) and Jo Gay (@jollm).  Thank you!
+
+Thank you as well to every one participating bug tracker, both reporting issues and, specially, helping others.
+
 
 #### 0.27
 <!-- ...................................................................... -->
