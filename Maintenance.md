@@ -132,6 +132,8 @@ Use the following commit message when merging Pull Requests (no reason other tha
       > 0.XY
     - Describe this release:
       > https://elpa.gnu.org/packages/exwm-0.XY.tar
+      > ---
+      > [INSERT same Changelog as in Wiki]
 
 # Check copyright assignment
 
