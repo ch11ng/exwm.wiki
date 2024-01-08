@@ -86,6 +86,8 @@ Contributions usually come in the form of Pull Requests in GitHub.
 
 Merge with:
 
+(WARN: It seems to me that the following is bad advice: we regularly merge non-fast-fordwardable branches and actually fast-forwarding does not usually work with PRs unless rebased.)
+
 ```
 git merge --ff-only
 ```
