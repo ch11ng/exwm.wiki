@@ -1046,6 +1046,8 @@ EndSection
 ```
 You're done. Restart your PC for the changes to take effect.
 
+##### Border in corners of screen
+For some users, there is a small border running across the borders of the screen when starting EXWM. See https://github.com/ch11ng/exwm/issues/940 for possible solutions.
 
 ### Public interfaces
 <!-- ...................................................................... -->
