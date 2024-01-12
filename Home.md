@@ -1,1 +1,1 @@
-The EXWM wiki has been moved: https://github.com/emacs-exwm/exwm/wiki
+EXWM has moved to the new location https://github.com/emacs-exwm/exwm. The wiki is now available at https://github.com/emacs-exwm/exwm/wiki. The move was necessary since the EXWM author [Chris Feng](https://github.com/ch11ng) has been missing for a few years and new maintainers were added to the EXWM project. EXWM is currently maintained by [Adrián Medraño Calvo](https://github.com/medranocalvo), [Steven Allen](https://github.com/stebalien) and [Daniel Mendler](https://github.com/minad).
